@@ -1,4 +1,4 @@
-# Milestones and Deadlines
+# Milestones
 
 > **Note to agent:** The milestones and deadlines below are a **projected timeline** for a full production build. They are documentation of how the project would be planned, not the actual working schedule.
 >
