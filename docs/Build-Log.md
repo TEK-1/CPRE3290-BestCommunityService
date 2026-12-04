@@ -133,3 +133,10 @@ Run with headless Chrome 122 driven by Playwright against `python -m http.server
 - Shuttle and Donations were compared with Figma (WP11). The other areas and the site-wide header, footer, fonts and hero photos still need a Figma comparison.
 - Admin "Reports" totals now include new demo submissions; Step 6 should confirm the CSV matches.
 - Class sign-ups and volunteer class registrations are still not added to Admin → Volunteers (WBS 1.3.x, 1.9.1); out of this step's focus.
+
+## Step 8 deployment
+
+- **Live URL:** <https://tek-1.github.io/CPRE3290-BestCommunityService/> · **Date:** Fri, Dec 4, 2026
+- **Deployed commit:** `7809fbb2d3c13e236e15e845efce8d595f90f54e`
+- **Hosting:** GitHub Pages, source GitHub Actions; publishes only `index.html` + `assets/`.
+- **Result:** 20 pass, 0 fail, 1 known gap (no image assets) on the live smoke test. Details: `docs/deploy/Step8-Deploy-Report.md`.

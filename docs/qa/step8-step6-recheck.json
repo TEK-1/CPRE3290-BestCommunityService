@@ -1,0 +1,242 @@
+[
+  {
+    "name": "All 51 routes render a heading or content",
+    "check": "S6-05",
+    "status": "Pass",
+    "evidence": "51 routes"
+  },
+  {
+    "name": "No console or network errors across all routes",
+    "check": "S6-05",
+    "status": "Pass",
+    "evidence": "51 routes, 0 errors"
+  },
+  {
+    "name": "No broken images across all routes",
+    "check": "S6-06",
+    "status": "Pass",
+    "evidence": "0 images broken"
+  },
+  {
+    "name": "Home exposes the five service areas",
+    "check": "P-R1.1",
+    "status": "Pass",
+    "evidence": "32 in-page links"
+  },
+  {
+    "name": "Shuttle ride submits and reaches confirmation",
+    "check": "P-R7.2",
+    "status": "Pass",
+    "evidence": "#/shuttle/ride-confirmation"
+  },
+  {
+    "name": "Ride confirmation shows a reference",
+    "check": "P-R7.2",
+    "status": "Pass",
+    "evidence": "SR-2087"
+  },
+  {
+    "name": "Shuttle ride stores no phone number",
+    "check": "P-R7.2",
+    "status": "Pass",
+    "evidence": "storage searched"
+  },
+  {
+    "name": "Ride appears in Admin service requests",
+    "check": "P-R7.2",
+    "status": "Pass",
+    "evidence": "SR-2087"
+  },
+  {
+    "name": "Ride submission produced no console errors",
+    "check": "S6-05",
+    "status": "Pass",
+    "evidence": ""
+  },
+  {
+    "name": "Driver application reaches the review step",
+    "check": "P-R5.2",
+    "status": "Pass",
+    "evidence": "#/shuttle/driver-review"
+  },
+  {
+    "name": "Driver application stores no phone, email, or licence number",
+    "check": "P-R5.2",
+    "status": "Pass",
+    "evidence": "storage searched"
+  },
+  {
+    "name": "Anonymous donation confirms the chosen amount",
+    "check": "P-R6.2",
+    "status": "Pass",
+    "evidence": "#/donations/anonymous-confirmation"
+  },
+  {
+    "name": "Anonymous donation stores no full card number or CVC",
+    "check": "P-R6.7",
+    "status": "Pass",
+    "evidence": "only amount/date/last4 kept"
+  },
+  {
+    "name": "Short card number is blocked with a message",
+    "check": "P-R2.3",
+    "status": "Pass",
+    "evidence": "Enter a 13 to 19 digit demo card number, such as 4242 4242 4242 4242."
+  },
+  {
+    "name": "Expired card is blocked with a message",
+    "check": "P-R2.3",
+    "status": "Pass",
+    "evidence": "This expiry date has passed."
+  },
+  {
+    "name": "Registered donation reaches a named receipt",
+    "check": "P-R6.3",
+    "status": "Pass",
+    "evidence": "#/donations/receipt"
+  },
+  {
+    "name": "Registered receipt shows amount and card ending",
+    "check": "P-R6.3",
+    "status": "Pass",
+    "evidence": ""
+  },
+  {
+    "name": "Class sign-up reaches confirmation",
+    "check": "P-R3.6",
+    "status": "Pass",
+    "evidence": "#/classes/confirmation"
+  },
+  {
+    "name": "Room request reaches the review step",
+    "check": "P-R4.2",
+    "status": "Pass",
+    "evidence": "#/event-services/review"
+  },
+  {
+    "name": "Room payment reaches confirmation",
+    "check": "P-R4.5",
+    "status": "Pass",
+    "evidence": "#/event-services/confirmation"
+  },
+  {
+    "name": "Room booking appears in Admin bookings",
+    "check": "P-R4.8",
+    "status": "Pass",
+    "evidence": "BK-1048"
+  },
+  {
+    "name": "Help at Home request reaches confirmation",
+    "check": "P-R8.3",
+    "status": "Pass",
+    "evidence": "#/help-at-home/review → #/help-at-home/confirmation"
+  },
+  {
+    "name": "Help at Home request appears in Admin service requests",
+    "check": "P-R8.3",
+    "status": "Pass",
+    "evidence": "row present"
+  },
+  {
+    "name": "Sign-in submits and returns home",
+    "check": "P-R1.8",
+    "status": "Pass",
+    "evidence": "#/"
+  },
+  {
+    "name": "Ask the Team form submits to a sent state",
+    "check": "P-R1.3",
+    "status": "Pass",
+    "evidence": "#/ask?sent=1"
+  },
+  {
+    "name": "Keyboard Tab reaches interactive elements in order",
+    "check": "S6-07",
+    "status": "Pass",
+    "evidence": "A.skip-link : Skip to main content | A.brand : Best CommunityService | BUTTON.btn : Menu | A. : Event Services | A. : Classes | A. : Shuttle | A. : Help at Home | A. : Donations"
+  },
+  {
+    "name": "No horizontal scroll at 375 px on all routes",
+    "check": "P-R1.7",
+    "status": "Pass",
+    "evidence": "51 routes checked"
+  },
+  {
+    "name": "Desktop screenshots captured at 1360 px for Figma comparison",
+    "check": "S6-04",
+    "status": "Pass",
+    "evidence": "8 screens"
+  },
+  {
+    "name": "Figma palette tokens are applied",
+    "check": "P-R1.2",
+    "status": "Pass",
+    "evidence": "page rgb(237, 245, 232), body rgb(53, 47, 41), heading rgb(25, 63, 50)"
+  },
+  {
+    "name": "Figma fonts (Lora / Lato) are actually loaded",
+    "check": "P-R1.2",
+    "status": "Fail",
+    "evidence": "0 @font-face rules; Lora available=true, Lato available=true; stack: Lora, Georgia, \"Times New Roman\", serif"
+  },
+  {
+    "name": "Design image assets are present in the build",
+    "check": "P-R1.2",
+    "status": "Fail",
+    "evidence": "0 <img> elements; assets/ contains only CSS and JS"
+  },
+  {
+    "name": "Visual comparison with Figma frames",
+    "check": "S6-04",
+    "status": "Not run",
+    "evidence": "Automated pixel diff run, but visual sign-off needs a human: shuttle-hub 20.3%, shuttle-ride 9.1%, donations-hub 32.5%, donations-anonymous 10.1%, donations-registered 9.6%"
+  },
+  {
+    "name": "Screens compared against a Figma capture",
+    "check": "S6-04",
+    "status": "Not run",
+    "evidence": "Only 5 frames have a Figma screenshot; home, classes, event services, help at home and admin were not compared"
+  },
+  {
+    "name": "Browser storage holds no card number, CVC, or expiry",
+    "check": "P-R6.7",
+    "status": "Pass",
+    "evidence": "bcs-demo-admin-v1, bcs-demo-session-v1, bcs-demo-role-v1"
+  },
+  {
+    "name": "All internal links point at a real route",
+    "check": "S6-06",
+    "status": "Pass",
+    "evidence": "43 unique links; #main target exists"
+  },
+  {
+    "name": "Build step exists (package.json / bundler)",
+    "check": "S6-01",
+    "status": "Fail — not run",
+    "evidence": "No package.json; static HTML/CSS/JS"
+  },
+  {
+    "name": "Linter exists",
+    "check": "S6-02",
+    "status": "Fail — not run",
+    "evidence": "No linter configured"
+  },
+  {
+    "name": "Automated test suite exists",
+    "check": "S6-03",
+    "status": "Fail — not run",
+    "evidence": "No package.json test script"
+  },
+  {
+    "name": "Screen-reader testing",
+    "check": "S6-08",
+    "status": "Fail — not run",
+    "evidence": "Requires a screen reader; outside this run"
+  },
+  {
+    "name": "Browsers other than Chrome",
+    "check": "S6-09",
+    "status": "Fail — not run",
+    "evidence": "Only Chrome exercised in this run"
+  }
+]

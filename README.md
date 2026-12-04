@@ -6,6 +6,12 @@ Everything runs in the browser with plain HTML, CSS, and JavaScript. There is **
 
 > This is a prototype. It uses fictional data and does not send, store, or charge anything outside your browser.
 
+## Live site
+
+**<https://tek-1.github.io/CPRE3290-BestCommunityService/>**
+
+Deployed with GitHub Pages on 4 Dec 2026. The deployment publishes only `index.html` and `assets/`; internal material in `docs/`, `.github/`, and `.opencode/` is **not** part of the public website. See the [project handoff](docs/handoff/Handoff.md) and [Step 8 deployment report](docs/deploy/Step8-Deploy-Report.md).
+
 ## Run it
 
 Open `index.html` directly in a modern browser:
@@ -23,6 +29,12 @@ python3 -m http.server 8080
 Then open <http://localhost:8080>.
 
 No packages need to be installed.
+
+## Deployment
+
+The live site is built and published by `.github/workflows/deploy-pages.yml` on every push to `main` that changes `index.html`, `assets/**`, or the workflow itself. The workflow copies only the website files into a `_site` folder, uploads that folder as the Pages artifact, and deploys it. It never uploads `docs/`, `README.md`, or other repository files.
+
+To deploy manually, run **Deploy public site to GitHub Pages** from the repository's Actions tab. To roll back, revert the bad site commit and push; GitHub Pages redeploys the reverted files. To take the site offline, a repository admin can set **Settings → Pages → Source** to **None**.
 
 ## What is included
 
@@ -100,8 +112,13 @@ assets/
   js/ui.js              Shared layout, icons, fields, calendars
   js/views.js           All public and admin screens
   js/app.js             Hash router, form handlers, demo actions
+.github/
+  workflows/deploy-pages.yml   Publishes only index.html + assets/ to GitHub Pages
 docs/
   Requirements-Screen-Map.md   Requirement → screen → WBS → acceptance check
+  handoff/Handoff.md           Project handoff and ownership notes
+  deploy/Step8-Deploy-Report.md   Live URL, commit, smoke results, rollback
+  qa/Step6-Test-Report.md      Test report and known gaps
   ui-plan/                     Figma audit tables and generated CSV/ZIP
   ...                          Scope, requirements, WBS, milestones, links
 ```
@@ -116,6 +133,7 @@ docs/
   - The Help at Home sign-up review confirmation is reachable.
 - Volunteer scheduling and availability screens reproduce the timed sign-in notice without requiring a real login.
 - Visual fidelity has not been verified pixel by pixel because the build environment cannot inspect screenshots. Layout, content, and flow are based on the documented Figma inventory.
+- The deployed build does not ship Lora/Lato font files, so visitors see Georgia / Segoe UI fallbacks. It also has no image assets; hero and card photography is represented by gradient panels. Both are recorded as known gaps in the Step 6 test report and the handoff.
 
 ## Requirements and planning
 
@@ -128,3 +146,7 @@ docs/
 - `docs/Milestones.md` — timeline and deadline
 - `docs/ui-plan/UI-Plan-Tables.md` — full Figma audit tables
 - `docs/Figma Frame Links.md` — frame inventory and links
+- `docs/qa/Step6-Test-Report.md` — Step 6 test results, Figma comparison, and known gaps
+- `docs/deploy/Step7-Deploy-Checklist.md` — pre-deployment checklist and hosting decision
+- `docs/deploy/Step8-Deploy-Report.md` — live URL, deployed commit, smoke tests, and rollback
+- `docs/handoff/Handoff.md` — project purpose, architecture, ownership, and outstanding work

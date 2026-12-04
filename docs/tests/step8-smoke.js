@@ -19,6 +19,7 @@ const { spawn } = require("child_process");
 const BASE = (process.argv[2] || "http://127.0.0.1:8080/").replace(/\/+$/, "") + "/";
 const LABEL = (process.argv[3] || "local").replace(/[^a-z0-9_-]/gi, "-");
 const IS_LOCAL = /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/)/i.test(BASE);
+const PUBLIC_ONLY = process.env.SMOKE_PUBLIC_ONLY === "1" || !IS_LOCAL;
 const CDP_PORT = 9341;
 const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const OUT = path.resolve(__dirname, "..", "screenshots", "step8");
@@ -401,7 +402,7 @@ async function capture(cdp, name) {
     await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1360, height: 900, deviceScaleFactor: 1, mobile: false });
 
     /* ---------------------------------------------------------- public-only checks */
-    if (!IS_LOCAL) {
+    if (PUBLIC_ONLY) {
       const privatePaths = [
         "docs/qa/Step6-Test-Report.md",
         "docs/deploy/Step8-Deploy-Report.md",

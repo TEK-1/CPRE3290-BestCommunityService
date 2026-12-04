@@ -1,0 +1,63 @@
+﻿{
+    "verifiedAt":  "2026-12-04T06:31:18.7630397Z",
+    "liveBase":  "https://tek-1.github.io/CPRE3290-BestCommunityService/",
+    "note":  "SHA-256 computed after normalizing CRLF to LF; live bytes are LF, local working tree is CRLF.",
+    "files":  [
+                  {
+                      "file":  "index.html",
+                      "localBytes":  820,
+                      "liveBytes":  800,
+                      "sha256Normalized":  "a1fd20069e5fa86b5529043af897905bf97340d0cb3659ababe9ca110d4af050",
+                      "liveSha256Normalized":  "a1fd20069e5fa86b5529043af897905bf97340d0cb3659ababe9ca110d4af050",
+                      "match":  true
+                  },
+                  {
+                      "file":  "assets/css/styles.css",
+                      "localBytes":  27114,
+                      "liveBytes":  26491,
+                      "sha256Normalized":  "a0d3536a99acfe34779831271d1acaac5799c126206e4db0d0dd0bee13f004c2",
+                      "liveSha256Normalized":  "a0d3536a99acfe34779831271d1acaac5799c126206e4db0d0dd0bee13f004c2",
+                      "match":  true
+                  },
+                  {
+                      "file":  "assets/js/mock-data.js",
+                      "localBytes":  10873,
+                      "liveBytes":  10707,
+                      "sha256Normalized":  "9fbbb3f8b7af720c1fd48341b86787deef8be9c9f3a8293b7552e43c57a63017",
+                      "liveSha256Normalized":  "9fbbb3f8b7af720c1fd48341b86787deef8be9c9f3a8293b7552e43c57a63017",
+                      "match":  true
+                  },
+                  {
+                      "file":  "assets/js/state.js",
+                      "localBytes":  2131,
+                      "liveBytes":  2054,
+                      "sha256Normalized":  "7940b4024932e1b27707587d6bdc55b1af8db069985b311daa182aff9cc7e411",
+                      "liveSha256Normalized":  "7940b4024932e1b27707587d6bdc55b1af8db069985b311daa182aff9cc7e411",
+                      "match":  true
+                  },
+                  {
+                      "file":  "assets/js/ui.js",
+                      "localBytes":  20520,
+                      "liveBytes":  20158,
+                      "sha256Normalized":  "6b3ae0aefc4211591c730a5044ba81cfe813a9f8ec7f7d528cc3d575f3dd47a1",
+                      "liveSha256Normalized":  "6b3ae0aefc4211591c730a5044ba81cfe813a9f8ec7f7d528cc3d575f3dd47a1",
+                      "match":  true
+                  },
+                  {
+                      "file":  "assets/js/views.js",
+                      "localBytes":  100226,
+                      "liveBytes":  98884,
+                      "sha256Normalized":  "42be80fc3ea920d711158a2b5ee34841e41ee4a79b753cb6129670097e027242",
+                      "liveSha256Normalized":  "42be80fc3ea920d711158a2b5ee34841e41ee4a79b753cb6129670097e027242",
+                      "match":  true
+                  },
+                  {
+                      "file":  "assets/js/app.js",
+                      "localBytes":  31770,
+                      "liveBytes":  30955,
+                      "sha256Normalized":  "6c638ff91db1bd6645ffef030f36fbba9792c281a6e9f84f25fdf6858c2fd2a9",
+                      "liveSha256Normalized":  "6c638ff91db1bd6645ffef030f36fbba9792c281a6e9f84f25fdf6858c2fd2a9",
+                      "match":  true
+                  }
+              ]
+}
