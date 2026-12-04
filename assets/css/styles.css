@@ -356,6 +356,9 @@ img { max-width: 100%; display: block; }
 
 /* Forms */
 .form-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.5rem; align-items: start; }
+/* Wider aside used by the volunteer scheduling page. The media query below
+   resets it to one column on small screens (single-class specificity, later rule). */
+.form-layout-wide-aside { grid-template-columns: minmax(0, 1fr) 380px; }
 .form-card { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); }
 .field { margin-bottom: 1.1rem; }
 .field label, .field .label {

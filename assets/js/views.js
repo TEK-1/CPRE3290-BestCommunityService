@@ -501,7 +501,7 @@
     return U.shell(`
       ${U.pageHead({ eyebrow: "Volunteer", title: "My class schedule", intro: "Review upcoming sessions and add a new one. Changes are saved in this browser only.", back: "/volunteer", backLabel: "Volunteer opportunities" })}
       <div class="banner banner-warn">${icon("lock")}<div><strong>Login notice after 5 seconds.</strong> The Figma prototype shows a login notice on a timer. This demo reproduces it without a real login. <button class="btn btn-quiet btn-sm" type="button" data-action="show-login-modal">Preview notice</button></div></div>
-      <div class="form-layout mt-2" style="grid-template-columns:minmax(0,1fr) 380px">
+      <div class="form-layout form-layout-wide-aside mt-2">
         <div>
           ${U.calendar({ year: cal.year, month: cal.month, key: "classes", markers: U.classMarkers(cal.year, cal.month), legend: '<span><i class="legend-dot" style="background:var(--success)"></i> Published</span><span><i class="legend-dot" style="background:var(--pending)"></i> Draft</span>' })}
           <div class="card mt-2"><h3>Upcoming sessions</h3><div class="class-list">
