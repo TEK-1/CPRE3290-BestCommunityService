@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://tek-1.github.io/CPRE3290-BestCommunityService/",
-  "verifiedAt": "2026-12-04T07:24:34.389Z",
+  "verifiedAt": "2026-12-04T07:35:47.342Z",
   "files": [
     {
       "file": "index.html",
@@ -12,10 +12,10 @@
     },
     {
       "file": "assets/css/styles.css",
-      "localBytes": 37224,
-      "liveBytes": 36606,
-      "localSha256": "cac73bd1ace5cad75ea6a6d870326d3a0cae89d03e8f2f06ae390f23f3d66d35",
-      "liveSha256": "cac73bd1ace5cad75ea6a6d870326d3a0cae89d03e8f2f06ae390f23f3d66d35",
+      "localBytes": 37321,
+      "liveBytes": 36703,
+      "localSha256": "c6e9a18e1951944530eee3d96b8d0e068f80d13570adddd543d097dcf93ba86b",
+      "liveSha256": "c6e9a18e1951944530eee3d96b8d0e068f80d13570adddd543d097dcf93ba86b",
       "match": true
     },
     {
@@ -332,10 +332,10 @@
     },
     {
       "file": "assets/js/views.js",
-      "localBytes": 97639,
-      "liveBytes": 96422,
-      "localSha256": "f01238c7c6d929c393c27fdca6c741b62efca168dab5d6bb80d19b53f388f131",
-      "liveSha256": "f01238c7c6d929c393c27fdca6c741b62efca168dab5d6bb80d19b53f388f131",
+      "localBytes": 97722,
+      "liveBytes": 96505,
+      "localSha256": "64023ed303cd7c3621c906a92367535990a0472bd33d097dc78ad82eaae9c7f9",
+      "liveSha256": "64023ed303cd7c3621c906a92367535990a0472bd33d097dc78ad82eaae9c7f9",
       "match": true
     }
   ],

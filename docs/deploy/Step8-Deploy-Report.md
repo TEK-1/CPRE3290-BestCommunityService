@@ -8,20 +8,20 @@ Local verification after the changes:
 
 - JavaScript syntax checks: pass (`ui.js`, `views.js`, `app.js`).
 - Step 7 refresh check: **9/9 routes pass**, including hard refresh and storage-cleared donation form.
-- Step 8 local smoke: **20 pass, 0 fail, 0 known gaps, 1 not run** (the public-only check is inapplicable to localhost).
+- Step 8 local smoke: **21 pass, 0 fail, 0 known gaps, 1 not run** (the public-only check is inapplicable to localhost).
 - Updated local screenshots: [`local-home.png`](../screenshots/step8/local-home.png), [`local-classes-calendar-after-reload.png`](../screenshots/step8/local-classes-calendar-after-reload.png), and [`local-shuttle-confirmation.png`](../screenshots/step8/local-shuttle-confirmation.png).
 - Updated hub comparisons: [`local-event-hub.png`](../screenshots/step8/local-event-hub.png), [`local-classes-hub.png`](../screenshots/step8/local-classes-hub.png), [`local-shuttle-hub.png`](../screenshots/step8/local-shuttle-hub.png), [`local-help-hub.png`](../screenshots/step8/local-help-hub.png), and [`local-donations-hub.png`](../screenshots/step8/local-donations-hub.png).
 
-Deployment and live verification are complete for commit `5899b4a3eed9ceb788e7f088e35729d37b10fb33`. Workflow run [47288584327](https://github.com/TEK-1/CPRE3290-BestCommunityService/actions/runs/47288584327) completed successfully. The live smoke test passed **21/21 checks**, including all image/font requests, service navigation, key demo journeys, 375 px overflow, and confirmation that internal docs remain unpublished. Evidence: [`step8-live-smoke.json`](../qa/step8-live-smoke.json) and updated [`live-home.png`](../screenshots/step8/live-home.png).
+Follow-up link fixes correct three CTA behaviors: “Explore all services” scrolls to the directory, “View combined options” scrolls to the packages, and each service-hub prompt scrolls to its choices rather than navigating to a missing route. The updated smoke test clicks all three actions and confirms the hash route stays put. Deployed as commit `e55d2b4dad90ea800bbc20f4acc145a0eeaa0235`; workflow [47290140164](https://github.com/TEK-1/CPRE3290-BestCommunityService/actions/runs/47290140164) succeeded. Live smoke passed **22/22 checks**; all **42/42** published files match.
 
 **Status:** **Deployed and verified**
 **Date:** Fri, Dec 4, 2026 · Figma fidelity deploy (07:22 UTC)
 **Deployment URL:** <https://tek-1.github.io/CPRE3290-BestCommunityService/>
-**Commit SHA:** `5899b4a3eed9ceb788e7f088e35729d37b10fb33` (short `5899b4a`)
+**Commit SHA:** `e55d2b4dad90ea800bbc20f4acc145a0eeaa0235` (short `e55d2b4`)
 **Hosting platform:** GitHub Pages, source **GitHub Actions**, HTTPS enforced
 **Repository:** <https://github.com/TEK-1/CPRE3290-BestCommunityService>
 **Workflow:** `.github/workflows/deploy-pages.yml` — **Deploy public site to GitHub Pages**
-**Workflow run:** [47288584327](https://github.com/TEK-1/CPRE3290-BestCommunityService/actions/runs/47288584327), conclusion **success**
+**Workflow run:** [47290140164](https://github.com/TEK-1/CPRE3290-BestCommunityService/actions/runs/47290140164), conclusion **success**
 
 ## 1. What was deployed
 
@@ -59,11 +59,11 @@ GitHub Pages serves the LF-normalized versions (the repository blobs), which are
 
 1. Verified the Git remote `origin` and branch `main`; `origin` points at `TEK-1/CPRE3290-BestCommunityService`.
 2. Added the Pages workflow and the deployment smoke test.
-3. Committed and pushed `5899b4a` to `main`.
+3. Committed and pushed `e55d2b4` to `main`.
 4. The first workflow attempt failed at **Configure GitHub Pages** because the repository did not have a Pages site enabled. The build and artifact assembly had succeeded.
 5. The **TEK-1 owner** enabled **Settings → Pages → Build and deployment → Source: GitHub Actions**. Current deployment permission was checked: `lindsaynnw` has write access, not repository admin; the owner action was required.
-6. Workflow run `47288584327` completed successfully: build, configure Pages, upload artifact, and deploy all succeeded.
-7. Ran the live smoke test against the updated deployment: **21 pass, 0 fail, 0 known gaps, 0 not run**.
+6. Workflow run `47290140164` completed successfully: build, configure Pages, upload artifact, and deploy all succeeded.
+7. Ran the live smoke test against the updated deployment: **22 pass, 0 fail, 0 known gaps, 0 not run**.
 
 ## 3. Live smoke-test results
 
@@ -73,7 +73,7 @@ GitHub Pages serves the LF-normalized versions (the repository blobs), which are
 node docs/tests/step8-smoke.js https://tek-1.github.io/CPRE3290-BestCommunityService/ live
 ```
 
-**Result: 21 pass, 0 fail, 0 known gaps, 0 not run.**
+**Result: 22 pass, 0 fail, 0 known gaps, 0 not run.**
 
 | # | Check | Result | Evidence |
 |---|---|---|---|
@@ -84,20 +84,21 @@ node docs/tests/step8-smoke.js https://tek-1.github.io/CPRE3290-BestCommunitySer
 | 5 | Stylesheet is applied | Pass | 1 stylesheet; body `rgb(237, 245, 232)` |
 | 6 | JavaScript booted and rendered the app | Pass | 2,282 characters of rendered content |
 | 7 | Header navigation reaches all five service areas | Pass | Event Services, Classes, Shuttle, Help at Home, Donations |
-| 8 | No broken image requests | Pass | 12 homepage images, 0 broken |
-| 9 | Design image assets are shipped | Pass | Original Figma photo and SVG assets load; no temporary Figma URLs used at runtime |
-| 10 | Inner pages survive cold load and hard refresh | Pass | `/classes/calendar`, `/shuttle/ride`, `/donations/registered`, `/admin/reports`, `/help-at-home` |
-| 11 | Main journey: shuttle ride reaches confirmation | Pass | `#/shuttle/ride-confirmation` |
-| 12 | Main journey: confirmation shows a request reference | Pass | `SR-2087` |
-| 13 | Main journey: phone number is not persisted | Pass | localStorage / sessionStorage searched |
-| 14 | Main journey: request appears in the Admin portal | Pass | `SR-2087` row |
-| 15 | Donation journey: anonymous gift reaches confirmation and shows $50 | Pass | `#/donations/anonymous-confirmation` |
-| 16 | Donation journey: full card number and CVC are not persisted | Pass | storage searched |
-| 17 | No horizontal overflow at 375 px | Pass | 375 px content in 375 px viewport |
-| 18 | Internal docs and repository files are NOT published on the site | Pass | 5 checked paths all return 404 |
-| 19 | Unknown direct path returns 404 (no SPA rewrite needed) | Pass | `HTTP 404` |
-| 20 | No console errors during the smoke test | Pass | 0 errors |
-| 21 | No failed network requests during the smoke test | Pass | 0 failures |
+| 8 | Homepage and hub CTAs scroll without changing route | Pass | services/packages/hub choice targets; hash unchanged |
+| 9 | No broken image requests | Pass | 12 homepage images, 0 broken |
+| 10 | Design image assets are shipped | Pass | Original Figma photo and SVG assets load; no temporary Figma URLs used at runtime |
+| 11 | Inner pages survive cold load and hard refresh | Pass | `/classes/calendar`, `/shuttle/ride`, `/donations/registered`, `/admin/reports`, `/help-at-home` |
+| 12 | Main journey: shuttle ride reaches confirmation | Pass | `#/shuttle/ride-confirmation` |
+| 13 | Main journey: confirmation shows a request reference | Pass | `SR-2087` |
+| 14 | Main journey: phone number is not persisted | Pass | localStorage / sessionStorage searched |
+| 15 | Main journey: request appears in the Admin portal | Pass | `SR-2087` row |
+| 16 | Donation journey: anonymous gift reaches confirmation and shows $50 | Pass | `#/donations/anonymous-confirmation` |
+| 17 | Donation journey: full card number and CVC are not persisted | Pass | storage searched |
+| 18 | No horizontal overflow at 375 px | Pass | 375 px content in 375 px viewport |
+| 19 | Internal docs and repository files are NOT published on the site | Pass | 5 checked paths all return 404 |
+| 20 | Unknown direct path returns 404 (no SPA rewrite needed) | Pass | `HTTP 404` |
+| 21 | No console errors during the smoke test | Pass | 0 errors |
+| 22 | No failed network requests during the smoke test | Pass | 0 failures |
 
 ### Public-visibility check detail
 
@@ -174,4 +175,4 @@ Only a repository admin can change Pages settings or take the site offline. Duri
 
 ## 7. Conclusion
 
-The updated website is live at **<https://tek-1.github.io/CPRE3290-BestCommunityService/>** from commit `5899b4a`. The Pages workflow succeeded, the live smoke test passed **21/21 checks**, and all **42/42 published files** match. Bundled fonts and original Figma photography are present. Remaining limitation: human visual sign-off for every individual form, confirmation, and admin screen is still pending.
+The updated website is live at **<https://tek-1.github.io/CPRE3290-BestCommunityService/>** from commit `e55d2b4`. The Pages workflow succeeded, the live smoke test passed **22/22 checks**, and all **42/42 published files** match. The homepage and service-hub scroll actions were also verified not to change routes. Bundled fonts and original Figma photography are present. Remaining limitation: human visual sign-off for every individual form, confirmation, and admin screen is still pending.

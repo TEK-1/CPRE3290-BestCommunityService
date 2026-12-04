@@ -187,7 +187,7 @@ Rollback does not affect the repository history or the local working copy. Only 
 
 **<https://tek-1.github.io/CPRE3290-BestCommunityService/>**
 
-Verified on 4 Dec 2026 after workflow run `47288584327` succeeded for commit `5899b4a`:
+Verified on 4 Dec 2026 after workflow run `47290140164` succeeded for commit `e55d2b4`:
 
 - Homepage: HTTP 200, correct title, H1, main landmark, CSS, JavaScript.
 - Five service-area navigation links: pass.
@@ -198,7 +198,7 @@ Verified on 4 Dec 2026 after workflow run `47288584327` succeeded for commit `58
 - Internal docs: `docs/qa/Step6-Test-Report.md`, `docs/deploy/Step8-Deploy-Report.md`, `README.md`, `.github/workflows/deploy-pages.yml`, and `docs/screenshots/step6/app-home.png` all return **404** on the live site.
 - Original Figma photos, SVGs, and bundled Lora/Lato font files load on the live site; all **42/42** published files match local content after normalizing text line endings.
 
-Live smoke result: **21 pass, 0 fail, 0 known gaps, 0 not run**. Updated local comparison screenshots include [home](../screenshots/step8/local-home.png), [Event Services](../screenshots/step8/local-event-hub.png), [Classes](../screenshots/step8/local-classes-hub.png), [Shuttle](../screenshots/step8/local-shuttle-hub.png), [Help at Home](../screenshots/step8/local-help-hub.png), and [Donations](../screenshots/step8/local-donations-hub.png). See [Step 8 report](../deploy/Step8-Deploy-Report.md) and [live smoke JSON](../qa/step8-live-smoke.json).
+Live smoke result: **22 pass, 0 fail, 0 known gaps, 0 not run**. The homepage CTA and hub prompt scrolling behavior was tested in-browser and stays on the current route. Updated local comparison screenshots include [home](../screenshots/step8/local-home.png), [Event Services](../screenshots/step8/local-event-hub.png), [Classes](../screenshots/step8/local-classes-hub.png), [Shuttle](../screenshots/step8/local-shuttle-hub.png), [Help at Home](../screenshots/step8/local-help-hub.png), and [Donations](../screenshots/step8/local-donations-hub.png). See [Step 8 report](../deploy/Step8-Deploy-Report.md) and [live smoke JSON](../qa/step8-live-smoke.json).
 
 ## 7. Testing evidence
 
@@ -210,7 +210,7 @@ Live smoke result: **21 pass, 0 fail, 0 known gaps, 0 not run**. Updated local c
 | Step 7 — refresh/deploy prep | Dec 3, 2026 | **9/9 rows pass** (8 routes + expected 404) | [checklist](../deploy/Step7-Deploy-Checklist.md) |
 | Step 8 — local source smoke | Dec 4, 2026 | **19 pass, 0 fail, 1 known gap, 1 not run** (public-only check skipped locally) | [local JSON](../qa/step8-local-smoke.json) |
 | Step 8 — public artifact smoke | Dec 4, 2026 | **20 pass, 0 fail, 1 known gap** | [artifact JSON](../qa/step8-artifact-smoke.json) |
-| Step 8 — live smoke | Dec 4, 2026 | **20 pass, 0 fail, 1 known gap** | [live JSON](../qa/step8-live-smoke.json) |
+| Step 8 — live smoke | Dec 4, 2026 | **22 pass, 0 fail, 0 known gaps** | [live JSON](../qa/step8-live-smoke.json) |
 | Step 8 — live file hashes | Dec 4, 2026 | All **42/42** published files match | [hash JSON](../qa/step8-live-file-hashes.json) |
 
 The two Step 6 failures are the pre-remediation baseline, not current deployment gaps:
@@ -232,7 +232,7 @@ The Step 6 re-run also confirmed 51/51 routes render, 0 console/network errors, 
 
 ### Figma fidelity update (4 Dec 2026) — deployed
 
-The public site shell, home page, and five service hubs were revised against the supplied Figma frames. The site now bundles the specified Lora/Lato weights and original Figma photo/icon assets; the Figma browser chrome, navigation, footer, palette, typography, spacing, and card treatments are implemented in the website. Router and demo flows were retained. Commit `5899b4a` is deployed to GitHub Pages; workflow run `47288584327` succeeded. Step 7 **9/9 pass**, local Step 8 **20 pass / 0 fail / 0 known gaps / 1 public-only check not run**, and live Step 8 **21/21 pass**. Updated local captures are in `docs/screenshots/step8/local-*.png`; live captures are in the same directory with `live-` names.
+The public site shell, home page, and five service hubs were revised against the supplied Figma frames. The site bundles the specified Lora/Lato weights and original Figma photo/icon assets; the Figma browser chrome, navigation, footer, palette, typography, spacing, and card treatments are implemented. Router and demo flows were retained. Homepage and service-hub CTAs were corrected to scroll to their intended sections instead of changing to invalid routes. Commit `e55d2b4` is deployed to GitHub Pages; workflow run `47290140164` succeeded. Step 7 **9/9 pass**, local Step 8 **21 pass / 0 fail / 0 known gaps / 1 public-only check not run**, and live Step 8 **22/22 pass**. Updated local captures are in `docs/screenshots/step8/local-*.png`; live captures are in the same directory with `live-` names.
 
 | Behaviour | What actually happens |
 |---|---|

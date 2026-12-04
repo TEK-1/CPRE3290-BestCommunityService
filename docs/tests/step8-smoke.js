@@ -298,6 +298,34 @@ async function capture(cdp, name) {
     record("Header navigation reaches all five service areas", navOk ? "Pass" : "Fail",
       navResult.map((r) => r.hash + " " + (r.h1.trim() ? "ok" : "EMPTY")).join(" | "));
 
+    await cdp.send("Page.navigate", { url: BASE + "?smoke=" + Date.now() + "#/" });
+    await waitForPage(cdp, "/");
+    const homeScrollActions = await cdp.eval(`(async () => {
+      const checks = [["services", "#/"], ["packages", "#/"]];
+      const results = [];
+      for (const [target, expectedHash] of checks) {
+        const button = document.querySelector('[data-scroll="' + target + '"]');
+        if (button) button.click();
+        await new Promise((r) => setTimeout(r, 100));
+        results.push({ target, found: !!document.getElementById(target), hash: location.hash, expectedHash });
+      }
+      return results;
+    })()`);
+    await cdp.send("Page.navigate", { url: BASE + "?smoke=" + Date.now() + "#/classes" });
+    await waitForPage(cdp, "/classes");
+    const hubScrollAction = await cdp.eval(`(async () => {
+      const button = document.querySelector('.hub-prompt[data-scroll="hub-choices"]');
+      if (button) button.click();
+      await new Promise((r) => setTimeout(r, 100));
+      return { found: !!document.getElementById("hub-choices"), hash: location.hash };
+    })()`);
+    const scrollActionsOk = homeScrollActions.length === 2 &&
+      homeScrollActions.every((r) => r.found && r.hash === r.expectedHash) &&
+      hubScrollAction.found && hubScrollAction.hash === "#/classes";
+    record("Homepage and hub calls to action scroll without changing route", scrollActionsOk ? "Pass" : "Fail",
+      "home targets=" + homeScrollActions.map((r) => r.target + ":" + (r.hash === r.expectedHash ? "stay" : r.hash)).join(", ") +
+      "; classes hub=" + (hubScrollAction.hash === "#/classes" && hubScrollAction.found ? "stay" : "FAIL"));
+
     /* ---------------------------------------------------------- image check */
     await cdp.send("Page.navigate", { url: BASE + "?smoke=" + Date.now() + "#/" });
     await waitForPage(cdp, "/");
