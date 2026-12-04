@@ -672,7 +672,7 @@ h2 { font-size: 32px; line-height: 1.2; }
 .figma-home-copy>p { color:var(--muted);font-size:18px;line-height:1.5;max-width:650px;margin:0; }
 .figma-home-copy>p strong { color:var(--muted); }
 .hero-actions { display:flex;align-items:center;gap:14px;margin-top:20px; }
-.text-action { color:var(--primary);font-weight:700; }
+.text-action,.hub-prompt { border:0;padding:0;background:none;color:var(--primary);font:700 17px/1.5 var(--font-body);cursor:pointer;text-align:left; }
 .figma-hero-photo { width:470px;height:330px;object-fit:cover;border-radius:100px 14px 14px 14px;flex:0 0 auto; }
 .figma-directory { padding:16px 5.88% 48px;background:#ffeacf; }
 .directory-head { margin-bottom:24px; }

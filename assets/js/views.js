@@ -61,7 +61,7 @@
 
   function figmaHub(o) {
     return U.shell(`<section class="service-hub">
-      <div class="service-hub-intro"><div><p class="eyebrow">${esc(o.eyebrow)}</p><h1>${esc(o.title)}</h1><p>${esc(o.intro)}</p><a class="hub-prompt" href="#hub-choices">How can we help you today? ↓</a></div><img src="assets/img/${esc(o.photo)}" alt="${esc(o.alt || "Community members together")}"></div>
+      <div class="service-hub-intro"><div><p class="eyebrow">${esc(o.eyebrow)}</p><h1>${esc(o.title)}</h1><p>${esc(o.intro)}</p><button class="hub-prompt" type="button" data-scroll="hub-choices">How can we help you today? ↓</button></div><img src="assets/img/${esc(o.photo)}" alt="${esc(o.alt || "Community members together")}"></div>
       <div class="hub-choice-grid" id="hub-choices">${o.cards.map(c=>`<article class="hub-choice"><div class="hub-choice-top"><img src="assets/img/${esc(c.icon)}" alt=""><span>${esc(c.badge)}</span></div><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p><a href="#${esc(c.href)}">${esc(c.link)} →</a></article>`).join("")}</div>
       <div class="hub-callout"><div><h2>${esc(o.calloutTitle)}</h2><p>${esc(o.callout)}</p></div><a class="btn btn-quiet" href="#${esc(o.calloutHref || "/ask")}">${esc(o.calloutLink || "Ask the team")}</a></div>
     </section>`, o.active);
@@ -77,7 +77,7 @@
           <div class="eyebrow">Neighbors helping neighbors</div>
           <h1>Uplifting our community.</h1>
           <p>Find practical help, bring people together or learn something new. <strong>Best Community Service</strong> connects local people with services and ways to give back.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="#/event-services">Explore all services ↓</a><a class="text-action" href="#services">View combined options ↓</a></div>
+          <div class="hero-actions"><button class="btn btn-primary" type="button" data-scroll="services">Explore all services ↓</button><button class="text-action" type="button" data-scroll="packages">View combined options ↓</button></div>
         </div>
         <img class="figma-hero-photo" src="assets/img/photo-neighbors.png" alt="Neighbors learning together"></div>
       </section>
