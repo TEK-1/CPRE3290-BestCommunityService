@@ -78,7 +78,33 @@ https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-
 https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=88-6117&t=CdTRYpTQpSpggPj5-4
 
 --
-## Events (Room) Screens TO BE FILLED
+## Events (Room) Hub
+
+https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-44413&t=XBVoaspmXeDmh1o8-4
+
+## Events (Room) Space Request
+
+https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-44492&t=XBVoaspmXeDmh1o8-4
+
+## Events (Room) Equipment Request
+
+https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-44819&t=XBVoaspmXeDmh1o8-4
+
+## Events (Room) Catering Request
+
+https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-44819&t=XBVoaspmXeDmh1o8-4
+
+## Events (Room) Booking review and payment
+
+https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-44926&t=XBVoaspmXeDmh1o8-4
+
+## Events (Room) Booking review and payment
+
+https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-44926&t=JcieLjBgD58Is3PB-4
+
+Events (Room) Booking Confirmation
+
+https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-45047&t=JcieLjBgD58Is3PB-4
 
 
 --
