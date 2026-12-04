@@ -1,0 +1,131 @@
+[
+ {
+  "route": "/",
+  "cold": {
+   "hash": "#/",
+   "heading": "Neighbours helping neighbours, every day",
+   "bodyLen": 2282,
+   "hasMain": true
+  },
+  "reload": {
+   "hash": "#/",
+   "heading": "Neighbours helping neighbours, every day",
+   "bodyLen": 2282,
+   "hasMain": true
+  },
+  "ok": true
+ },
+ {
+  "route": "/classes",
+  "cold": {
+   "hash": "#/classes",
+   "heading": "Classes at the community building",
+   "bodyLen": 1580,
+   "hasMain": true
+  },
+  "reload": {
+   "hash": "#/classes",
+   "heading": "Classes at the community building",
+   "bodyLen": 1580,
+   "hasMain": true
+  },
+  "ok": true
+ },
+ {
+  "route": "/classes/calendar",
+  "cold": {
+   "hash": "#/classes/calendar",
+   "heading": "Read-only class calendar",
+   "bodyLen": 1685,
+   "hasMain": true
+  },
+  "reload": {
+   "hash": "#/classes/calendar",
+   "heading": "Read-only class calendar",
+   "bodyLen": 1685,
+   "hasMain": true
+  },
+  "ok": true
+ },
+ {
+  "route": "/shuttle/ride",
+  "cold": {
+   "hash": "#/shuttle/ride",
+   "heading": "Where would you like to go?",
+   "bodyLen": 1482,
+   "hasMain": true
+  },
+  "reload": {
+   "hash": "#/shuttle/ride",
+   "heading": "Where would you like to go?",
+   "bodyLen": 1482,
+   "hasMain": true
+  },
+  "ok": true
+ },
+ {
+  "route": "/donations/registered",
+  "cold": {
+   "hash": "#/donations/registered",
+   "heading": "Give as a registered donor",
+   "bodyLen": 1413,
+   "hasMain": true
+  },
+  "reload": {
+   "hash": "#/donations/registered",
+   "heading": "Give as a registered donor",
+   "bodyLen": 1413,
+   "hasMain": true
+  },
+  "ok": true
+ },
+ {
+  "route": "/help-at-home",
+  "cold": {
+   "hash": "#/help-at-home",
+   "heading": "A helping hand at home",
+   "bodyLen": 1192,
+   "hasMain": true
+  },
+  "reload": {
+   "hash": "#/help-at-home",
+   "heading": "A helping hand at home",
+   "bodyLen": 1192,
+   "hasMain": true
+  },
+  "ok": true
+ },
+ {
+  "route": "/admin/reports",
+  "cold": {
+   "hash": "#/admin/reports",
+   "heading": "Reports",
+   "bodyLen": 910,
+   "hasMain": true
+  },
+  "reload": {
+   "hash": "#/admin/reports",
+   "heading": "Reports",
+   "bodyLen": 910,
+   "hasMain": true
+  },
+  "ok": true
+ },
+ {
+  "route": "/donations/anonymous (storage cleared)",
+  "cold": {
+   "heading": "Give anonymously",
+   "bodyLen": 1438
+  },
+  "reload": {
+   "heading": "Give anonymously",
+   "bodyLen": 1438
+  },
+  "ok": true
+ },
+ {
+  "route": "/does/not/exist (non-hash)",
+  "http404": 404,
+  "ok": true
+ }
+]
