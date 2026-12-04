@@ -1,0 +1,142 @@
+[
+  {
+    "name": "WP6 ASAP ride submits without a calendar date",
+    "ok": true,
+    "evidence": "http://localhost:8080/#/shuttle/ride-confirmation"
+  },
+  {
+    "name": "WP6 Ride confirmation shows a new reference",
+    "ok": true,
+    "evidence": "SR-2087"
+  },
+  {
+    "name": "WP6 Ride appears in Admin → Service requests",
+    "ok": true,
+    "evidence": "row SR-2087"
+  },
+  {
+    "name": "WP6 Phone number not stored",
+    "ok": true,
+    "evidence": "searched storage"
+  },
+  {
+    "name": "WP6 Hub 'Request seat' shows the chosen trip",
+    "ok": true,
+    "evidence": "route Grocery run"
+  },
+  {
+    "name": "WP6 Seat request appears in Admin",
+    "ok": true,
+    "evidence": "T-102 row"
+  },
+  {
+    "name": "WP6 Driver application reaches under review",
+    "ok": true,
+    "evidence": "V-07"
+  },
+  {
+    "name": "WP6 Driver appears Pending in Admin → Volunteers",
+    "ok": true,
+    "evidence": "V-07 Pending"
+  },
+  {
+    "name": "WP6 Approved screen shows applicant name",
+    "ok": true,
+    "evidence": ""
+  },
+  {
+    "name": "WP6 Approval marks volunteer Active",
+    "ok": true,
+    "evidence": ""
+  },
+  {
+    "name": "WP6 Licence number and email not stored",
+    "ok": true,
+    "evidence": ""
+  },
+  {
+    "name": "WP8 'Other' with no amount is blocked",
+    "ok": true,
+    "evidence": ""
+  },
+  {
+    "name": "WP8 Short card number is blocked",
+    "ok": true,
+    "evidence": "Enter a 13 to 19 digit demo card number, such as 4242 4242 4242 4242."
+  },
+  {
+    "name": "WP8 Expired card is blocked",
+    "ok": true,
+    "evidence": "This expiry date has passed."
+  },
+  {
+    "name": "WP8 Bad CVC is blocked",
+    "ok": true,
+    "evidence": ""
+  },
+  {
+    "name": "WP8 Anonymous gift confirms $35 with last four digits",
+    "ok": true,
+    "evidence": ""
+  },
+  {
+    "name": "WP8 Known-donor receipt shows name, $50 and card 4444",
+    "ok": true,
+    "evidence": "RC-2026-9010"
+  },
+  {
+    "name": "WP8 Receipt download matches the gift",
+    "ok": true,
+    "evidence": "sample-receipt.txt"
+  },
+  {
+    "name": "WP8 Both gifts appear in Admin → Donations",
+    "ok": true,
+    "evidence": "D-9009, D-9010"
+  },
+  {
+    "name": "WP8 No full card number, CVC, or anonymous name stored",
+    "ok": true,
+    "evidence": "searched storage"
+  },
+  {
+    "name": "WP7 Help at Home request reaches confirmation",
+    "ok": true,
+    "evidence": "http://localhost:8080/#/help-at-home/confirmation"
+  },
+  {
+    "name": "WP7 Help at Home request appears in Admin",
+    "ok": true,
+    "evidence": ""
+  },
+  {
+    "name": "WP4 Room booking reaches confirmation",
+    "ok": true,
+    "evidence": "http://localhost:8080/#/event-services/confirmation"
+  },
+  {
+    "name": "WP4 Booking appears Pending in Admin → Bookings",
+    "ok": true,
+    "evidence": "BK-1048"
+  },
+  {
+    "name": "Reset demo data removes test records",
+    "ok": true,
+    "evidence": ""
+  },
+  {
+    "name": "Shuttle/Donations/Admin pages have no horizontal scroll at 375 px",
+    "ok": true,
+    "evidence": "12 routes checked"
+  },
+  {
+    "name": "No console errors on 18 routes",
+    "ok": true,
+    "evidence": ""
+  },
+  {
+    "name": "Keyboard focus reaches interactive elements",
+    "ok": true,
+    "evidence": "A"
+  }
+]

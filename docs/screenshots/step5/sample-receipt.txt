@@ -1,0 +1,12 @@
+BEST COMMUNITY SERVICE (fictional prototype)
+Donation receipt — sample only, not a tax document
+-----------------------------------------------
+Receipt number: RC-2026-9010
+Donor: Kim Donor
+Email: kim@example.com
+Date: Thu, Dec 3, 2026
+Payment: Card ending 4444
+Amount: $50.00
+-----------------------------------------------
+No card was charged. This file was generated in your browser.
+It has no legal or tax value.

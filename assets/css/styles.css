@@ -406,6 +406,16 @@ input:invalid:not(:placeholder-shown), textarea:invalid:not(:placeholder-shown) 
 .choice strong { display: block; color: var(--ink); }
 .choice span { font-size: .82rem; color: var(--muted); }
 .choice:has(input:checked) { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(164, 70, 25, .18); background: var(--surface); }
+/* Figma-matched Shuttle and Donations pieces (Step 5) */
+.choice-grid-4 { grid-template-columns: repeat(4, 1fr); }
+a.choice { text-decoration: none; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; margin-bottom: .6rem; }
+.card-top .card-icon { margin-bottom: 0; }
+.callout-action { align-items: center; justify-content: space-between; }
+.callout-action .btn { flex: 0 0 auto; }
+.form-section { font-size: 1.3rem; margin: 1.25rem 0 .75rem; }
+.form-section:first-child { margin-top: 0; }
+.mb-2 { margin-bottom: 1rem; }
 
 /* Calendar */
 .calendar { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
@@ -584,6 +594,8 @@ table.data td .btn { white-space: nowrap; }
   .steps { grid-template-columns: 1fr; }
   .field-row, .field-row-3 { grid-template-columns: 1fr; }
   .choice-grid { grid-template-columns: 1fr; }
+  .choice-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .callout-action { flex-direction: column; align-items: flex-start; }
   .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
   .admin-shell { grid-template-columns: 1fr; }
   .admin-side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }

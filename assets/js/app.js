@@ -170,7 +170,6 @@
   }
 
   function confirmDialog(options) {
-    pendingConfirm = options.onConfirm;
     openModal({
       title: options.title,
       body: "<p>" + options.body + "</p>",
@@ -178,6 +177,8 @@
         '<button class="btn btn-quiet" type="button" data-modal-close>Cancel</button>' +
         '<button class="btn btn-danger" type="button" data-modal-confirm>' + U.esc(options.confirmLabel) + "</button>"
     });
+    // Set after openModal, because openModal calls closeModal, which clears it.
+    pendingConfirm = options.onConfirm;
   }
 
   function showLoginModal() {
@@ -224,12 +225,6 @@
     }
   }
 
-  function receiptAmount() {
-    const s = S.session.registeredDonation || {};
-    const other = Number(s.otherAmount);
-    if (s.amount === "other" && other > 0) return other;
-    return Number(s.amount) || 25;
-  }
 
   function downloadReceipt() {
     const s = S.session.registeredDonation || {};
@@ -237,12 +232,12 @@
       "BEST COMMUNITY SERVICE (fictional prototype)",
       "Donation receipt — sample only, not a tax document",
       "-----------------------------------------------",
-      "Receipt number: RC-2026-0042",
+      "Receipt number: " + (s.receiptNumber || "RC-2026-0042"),
       "Donor: " + (s.name || "Jamie Taylor"),
       "Email: " + (s.email || "you@example.com"),
-      "Date: Dec 3, 2026",
-      "Payment: Card ending 4242",
-      "Amount: " + U.money(receiptAmount()),
+      "Date: " + U.formatDate(s.date || "2026-12-03"),
+      "Payment: Card ending " + (s.last4 || "4242"),
+      "Amount: " + U.money(Number(s.amount) || 25),
       "-----------------------------------------------",
       "No card was charged. This file was generated in your browser.",
       "It has no legal or tax value."
@@ -282,6 +277,73 @@
   function remember(key, data) {
     S.session[key] = data;
     S.saveSession();
+  }
+
+  /* Demo "back office": a submitted request is added to the mock Admin data
+     (localStorage) so it shows up in the Admin portal. Nothing leaves the browser. */
+  function todayISO() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function nextId(list, prefix, floor, width) {
+    let max = floor;
+    list.forEach(function (row) {
+      const n = parseInt(String(row.id).replace(/\D/g, ""), 10);
+      if (n > max) max = n;
+    });
+    return prefix + String(max + 1).padStart(width || 0, "0");
+  }
+
+  function addAdminRecord(collection, record, activityText) {
+    S.admin[collection].unshift(record);
+    if (activityText) {
+      S.admin.activity.unshift({ text: activityText, when: "Just now (demo)" });
+      S.admin.activity.splice(8);
+    }
+    S.save();
+    return record;
+  }
+
+  function lastFour(cardNumber) {
+    return String(cardNumber || "").replace(/\D/g, "").slice(-4);
+  }
+
+  function donationAmount(data) {
+    if (data.amount === "other") return Math.round(Number(data.otherAmount) * 100) / 100;
+    return Number(data.amount) || 0;
+  }
+
+  /* Extra checks the browser cannot do on its own. Card checks are format-only. */
+  function customValidate(form) {
+    form.querySelectorAll("input").forEach(function (input) { input.setCustomValidity(""); });
+    const name = form.getAttribute("data-form");
+    if (name !== "donate-anonymous" && name !== "donate-registered") return;
+
+    const field = function (n) { return form.querySelector('[name="' + n + '"]'); };
+    const amount = form.querySelector('input[name="amount"]:checked');
+    const other = field("otherAmount");
+    if (amount && amount.value === "other" && other) {
+      const value = Number(other.value);
+      if (!(value >= 1 && value <= 10000)) other.setCustomValidity("Enter an amount between $1 and $10,000.");
+    }
+    const card = field("cardNumber");
+    if (card && card.value) {
+      const digits = card.value.replace(/[\s-]/g, "");
+      if (!/^\d{13,19}$/.test(digits)) card.setCustomValidity("Enter a 13 to 19 digit demo card number, such as 4242 4242 4242 4242.");
+    }
+    const expiry = field("expiry");
+    if (expiry && expiry.value) {
+      const m = expiry.value.replace(/\s/g, "").match(/^(\d{2})\/(\d{2})$/);
+      const now = new Date();
+      if (!m || Number(m[1]) < 1 || Number(m[1]) > 12) {
+        expiry.setCustomValidity("Use the format MM / YY.");
+      } else if (2000 + Number(m[2]) < now.getFullYear() || (2000 + Number(m[2]) === now.getFullYear() && Number(m[1]) < now.getMonth() + 1)) {
+        expiry.setCustomValidity("This expiry date has passed.");
+      }
+    }
+    const cvc = field("cvc");
+    if (cvc && cvc.value && !/^\d{3,4}$/.test(cvc.value.trim())) cvc.setCustomValidity("Enter the 3 or 4 digit code.");
   }
 
   function handleForm(name, data) {
@@ -334,24 +396,48 @@
           return k === "space" ? "Event space" : k === "equipment" ? "Equipment rental" : "Catering";
         }).join(" + ") : "Event space";
         const first = reqs.space || reqs.equipment || reqs.catering || {};
-        remember("roomBooking", {
-          reference: "BK-" + Math.floor(1050 + Math.random() * 850),
+        const booking = {
+          reference: nextId(S.admin.bookings, "BK-", 1040),
           total: Number(data.total) || 320,
           date: first.date || "2026-11-18",
           guests: first.guests || 40,
           services: services
-        });
+        };
+        addAdminRecord("bookings", {
+          id: booking.reference, name: (first.eventType || "Event") + " · " + (first.name || "Guest"),
+          service: services, date: booking.date, guests: booking.guests, total: booking.total, status: "Pending"
+        }, "New event-services request · " + booking.reference);
+        remember("roomBooking", booking);
         go("/event-services/confirmation");
         break;
       }
-      case "shuttle-ride":
-        remember("ride", data);
+      case "shuttle-ride": {
+        const date = data.when === "now" ? todayISO() : data.date;
+        const ref = nextId(S.admin.requests, "SR-", 2080);
+        addAdminRecord("requests", {
+          id: ref, type: "Shuttle ride", name: data.name,
+          detail: "Pickup: " + data.pickup + " → " + data.destination + " · " + data.time + " · " + data.passengers + " passenger(s)",
+          date: date, status: "New"
+        }, "Shuttle ride request · " + ref + " " + data.name);
+        // Phone number is not kept after submit.
+        remember("ride", {
+          reference: ref, pickup: data.pickup, destination: data.destination, date: date,
+          time: data.time, passengers: data.passengers, access: data.access, name: data.name
+        });
         go("/shuttle/ride-confirmation");
         break;
-      case "driver-registration":
-        remember("driverApplication", data);
+      }
+      case "driver-registration": {
+        const id = nextId(S.admin.volunteers, "V-", 0, 2);
+        addAdminRecord("volunteers", {
+          id: id, name: data.name, track: "Shuttle", role: data.accessible ? "Driver (accessible vehicle)" : "Driver",
+          status: "Pending", hours: 0
+        }, "Volunteer application · " + data.name + " · Shuttle");
+        // Licence number, phone, and email are not kept after submit.
+        remember("driverApplication", { volunteerId: id, name: data.name, experience: data.experience, accessible: !!data.accessible });
         go("/shuttle/driver-review");
         break;
+      }
       case "driver-availability":
         remember("driverAvailability", data);
         go("/shuttle/availability-review");
@@ -360,9 +446,21 @@
         remember("hahRequest", data);
         go("/help-at-home/review");
         break;
-      case "hah-review":
+      case "hah-review": {
+        const h = S.session.hahRequest || {};
+        if (!h.reference) {
+          const ref = nextId(S.admin.requests, "SR-", 2080);
+          addAdminRecord("requests", {
+            id: ref, type: "Help at Home", name: h.name || "Guest",
+            detail: (h.helpType || "Help at Home") + (h.address ? " · " + h.address : ""),
+            date: h.date || todayISO(), status: "New"
+          }, "Help at Home request · " + ref + " " + (h.name || "Guest"));
+          h.reference = ref;
+          remember("hahRequest", h);
+        }
         go("/help-at-home/confirmation");
         break;
+      }
       case "hah-volunteer":
         remember("hahVolunteer", data);
         go("/help-at-home/volunteer-availability");
@@ -372,13 +470,30 @@
         go("/help-at-home/volunteer-submitted");
         break;
       case "donate-anonymous":
-        remember("anonymousDonation", data);
-        go("/donations/anonymous-confirmation");
+      case "donate-registered": {
+        const anonymous = name === "donate-anonymous";
+        const amount = donationAmount(data);
+        const ref = nextId(S.admin.donations, "D-", 9000);
+        const card = lastFour(data.cardNumber);
+        const date = todayISO();
+        // Only the amount, date, and last four card digits are kept. No CVC, expiry,
+        // or full card number is stored; anonymous gifts keep no name or email.
+        addAdminRecord("donations", {
+          id: ref, donor: anonymous ? "Anonymous" : data.name, type: anonymous ? "Anonymous" : "Registered",
+          amount: amount, date: date, method: "Card •••• " + card
+        }, (anonymous ? "Anonymous" : "Registered") + " donation · " + U.money(amount) + (anonymous ? "" : " · " + data.name));
+        if (anonymous) {
+          remember("anonymousDonation", { reference: ref, amount: amount, last4: card, date: date });
+          go("/donations/anonymous-confirmation");
+        } else {
+          remember("registeredDonation", {
+            reference: ref, receiptNumber: "RC-" + date.slice(0, 4) + "-" + ref.replace(/\D/g, ""),
+            name: data.name, email: data.email, amount: amount, last4: card, date: date
+          });
+          go("/donations/receipt");
+        }
         break;
-      case "donate-registered":
-        remember("registeredDonation", data);
-        go("/donations/receipt");
-        break;
+      }
       default:
         toast("This demo form is not connected to a service.");
     }
@@ -545,6 +660,12 @@
 
     if (action === "simulate-driver-approval") {
       event.preventDefault();
+      const application = S.session.driverApplication || {};
+      const volunteer = S.admin.volunteers.find(function (v) { return v.id === application.volunteerId; });
+      if (volunteer) {
+        volunteer.status = "Active";
+        S.save();
+      }
       toast("Demo approval applied. No checks were performed.");
       go("/shuttle/driver-approved");
       return;
@@ -554,7 +675,14 @@
       event.preventDefault();
       const trip = D.trips.find(function (t) { return t.id === target.getAttribute("data-trip"); });
       if (trip) {
+        const ref = nextId(S.admin.requests, "SR-", 2080);
+        addAdminRecord("requests", {
+          id: ref, type: "Shuttle ride", name: "Seat request (demo)",
+          detail: "Scheduled trip " + trip.id + " · " + trip.route + " · " + trip.time,
+          date: trip.date, status: "New"
+        }, "Scheduled trip seat request · " + ref);
         remember("ride", {
+          reference: ref,
           route: trip.route,
           date: trip.date,
           time: trip.time,
@@ -607,7 +735,8 @@
 
     const missingDate = form.querySelector('input[type="hidden"][name="date"]');
     const missingDays = form.querySelector('input[type="hidden"][name="days"]');
-    if (missingDate && !missingDate.value && form.querySelector("[data-pick-date]")) {
+    const asap = form.querySelector('input[name="when"][value="now"]:checked');
+    if (missingDate && !missingDate.value && !asap && form.querySelector("[data-pick-date]")) {
       toast("Choose a date on the calendar before continuing.");
       return;
     }
@@ -616,6 +745,7 @@
       return;
     }
 
+    customValidate(form);
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
@@ -632,6 +762,31 @@
     });
     handleForm(form.getAttribute("data-form"), data);
   });
+
+  /* A custom error blocks the browser's own submit, so clear it as soon as the
+     user edits the form; customValidate runs again on the next submit. */
+  ["input", "change"].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+      const form = event.target.closest && event.target.closest("form[data-form]");
+      if (!form) return;
+      form.querySelectorAll("input").forEach(function (input) { input.setCustomValidity(""); });
+      updateDonationTotal(form);
+    });
+  });
+
+  /* Keep the "Donate $X" button and the summary total in step with the chosen amount. */
+  function updateDonationTotal(form) {
+    const name = form.getAttribute("data-form");
+    if (name !== "donate-anonymous" && name !== "donate-registered") return;
+    const checked = form.querySelector('input[name="amount"]:checked');
+    const other = form.querySelector('[name="otherAmount"]');
+    const amount = donationAmount({ amount: checked ? checked.value : "25", otherAmount: other ? other.value : "" });
+    const label = amount > 0 ? U.money(amount) : "$0.00";
+    document.querySelectorAll("[data-donate-amount]").forEach(function (el) { el.textContent = label; });
+    form.querySelectorAll("[data-donate-label]").forEach(function (el) {
+      el.textContent = "Donate " + (amount > 0 ? label.replace(".00", "") : "");
+    });
+  }
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") closeModal();

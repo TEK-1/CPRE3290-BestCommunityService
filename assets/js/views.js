@@ -364,7 +364,7 @@
     const markers = U.classMarkers(cal.year, cal.month);
     return U.shell(`
       ${U.pageHead({ eyebrow: "Classes", title: "Read-only class calendar", intro: "Browse November 2026. Choose a class to see details and sign up.", back: "/classes", backLabel: "Classes" })}
-      <div class="form-layout mt-2" style="grid-template-columns:minmax(0,1fr) 360px">
+      <div class="form-layout mt-2">
         <div>
           <div class="filters mb-2" role="group" aria-label="Filter classes">
             <button class="filter active" type="button" data-filter="All">All</button>
@@ -691,56 +691,58 @@
 
   /* -------------------------------------------------------------- Shuttle */
 
+  function badgeCard(o) {
+    return `<article class="card"><div class="card-top"><div class="card-icon ${o.warm ? "warm" : ""}">${icon(o.icon)}</div><span class="chip chip-pending">${esc(o.badge)}</span></div><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p><a class="card-link" href="#${o.href}">${esc(o.link)} ${icon("arrowRight")}</a></article>`;
+  }
+
   function shuttle() {
     return U.shell(`
-      ${U.pageHead({ eyebrow: "Shuttle", title: "Rides that keep neighbours connected", intro: "Scheduled trips and on-demand rides for appointments, shopping, and community events. Volunteer drivers make it happen." })}
+      ${U.pageHead({ eyebrow: "Around the neighborhood", title: "A little help getting there.", intro: "Request a local ride, explore scheduled shuttle trips or volunteer your time as a driver. Start with the option that works for you." })}
       <div class="grid grid-4 mt-3">
-        <article class="card"><div class="card-icon">${icon("car")}</div><h3>Ride on demand</h3><p>Request a local ride now or for a future date.</p><a class="card-link" href="#/shuttle/ride">Request a ride ${icon("arrowRight")}</a></article>
-        <article class="card"><div class="card-icon warm">${icon("calendar")}</div><h3>Scheduled trips</h3><p>Browse regular shopping, medical, and social trips.</p><a class="card-link" href="#/shuttle/trips">See the calendar ${icon("arrowRight")}</a></article>
-        <article class="card"><div class="card-icon">${icon("users")}</div><h3>Volunteer to drive</h3><p>Use your licence and a few hours to help neighbours.</p><a class="card-link" href="#/shuttle/driver-registration">Apply to drive ${icon("arrowRight")}</a></article>
-        <article class="card"><div class="card-icon warm">${icon("clock")}</div><h3>Set availability</h3><p>Drivers can mark the days and times they can help.</p><a class="card-link" href="#/shuttle/driver-availability">Update my calendar ${icon("arrowRight")}</a></article>
+        ${badgeCard({ icon: "car", badge: "On demand", title: "Request a ride", text: "Ask for a ride now or choose a date and time. Share where you need to go.", link: "Plan a ride", href: "/shuttle/ride" })}
+        ${badgeCard({ icon: "calendar", warm: true, badge: "Scheduled trips", title: "Scheduled shuttle", text: "See planned trips on the shuttle calendar and check pickup and return details.", link: "View shuttle calendar", href: "/shuttle/trips" })}
+        ${badgeCard({ icon: "users", badge: "Volunteer", title: "Volunteer to drive", text: "Register your interest, share your experience and set the times you can help.", link: "Become a driver", href: "/shuttle/driver-registration" })}
+        ${badgeCard({ icon: "clock", warm: true, badge: "Registered volunteers", title: "Schedule your time", text: "Already registered? Choose the dates and times you\u2019re available to drive.", link: "Schedule my time", href: "/shuttle/driver-availability" })}
       </div>
-      <div class="section-head"><div><h2>This month's trips</h2><p>Sample schedule for November 2026.</p></div><a class="btn btn-quiet btn-sm" href="#/shuttle/trips">Full calendar</a></div>
+      <div class="callout callout-action mt-4"><div><h3>Tell us what makes travel easier for you.</h3><p>Share mobility and accessibility needs in your request. The team will review availability, arrangements and any applicable cost before confirming a ride.</p></div><a class="btn btn-secondary" href="#/ask">Ask the team</a></div>
+      <div class="section-head"><div><h2>This month's trips</h2><p>Sample schedule for November 2026 (prototype addition; not in the Figma hub).</p></div><a class="btn btn-quiet btn-sm" href="#/shuttle/trips">Full calendar</a></div>
       <div class="class-list">
         ${D.trips.slice(0, 3).map(function (t) {
-          return `<div class="class-item"><div><h4>${esc(t.route)}</h4><div class="meta">${esc(t.dateLabel)} · ${esc(t.time)} · ${esc(t.detail)}</div></div><div class="cta"><span class="chip chip-neutral">${t.seats - t.booked} seats</span> <a class="btn btn-secondary btn-sm" href="#/shuttle/ride-confirmation?trip=${t.id}">Request seat</a></div></div>`;
+          return `<div class="class-item"><div><h4>${esc(t.route)}</h4><div class="meta">${esc(t.dateLabel)} · ${esc(t.time)} · ${esc(t.detail)}</div></div><div class="cta"><span class="chip chip-neutral">${t.seats - t.booked} seats</span> <button class="btn btn-secondary btn-sm" type="button" data-action="book-trip" data-trip="${t.id}">Request seat</button></div></div>`;
         }).join("")}
       </div>
-      <div class="callout mt-4"><div class="card-icon">${icon("shield")}</div><div><h3>Ride eligibility</h3><p>Priority goes to older residents and people with disabilities. Rides are free unless a trip is marked otherwise. In this prototype, eligibility and fares are simulated.</p></div></div>
     `, "/shuttle");
   }
 
   function shuttleRide() {
     return formShell({
-      eyebrow: "Shuttle",
-      title: "Request a ride",
-      intro: "Tell us where you need to go and when. A coordinator would confirm the driver and pickup time.",
+      title: "Where would you like to go?",
+      intro: "Request a ride now or plan ahead. A ride is only confirmed after the team reviews availability.",
       back: "/shuttle",
-      backLabel: "Shuttle",
+      backLabel: "Back to Shuttle",
       formId: "shuttle-ride",
       body: `
+        <h2 class="form-section">Pickup &amp; destination</h2>
+        ${U.field({ name: "pickup", label: "Pickup address", required: true, placeholder: "14 Willow Lane" })}
+        ${U.field({ name: "destination", label: "Destination", required: true, placeholder: "Community center · Main entrance" })}
+        <div class="field"><div class="choice-grid">
+          <label class="choice"><input type="radio" name="when" value="now"><strong>Ride now</strong></label>
+          <label class="choice"><input type="radio" name="when" value="later" checked><strong>Choose date &amp; time</strong></label>
+        </div><div class="hint">\u201cRide now\u201d sends a request for the next available ride. It does not guarantee immediate pickup.</div></div>
+        ${dateField("Choose a date", "request")}
         <div class="field-row">
-          ${U.field({ name: "pickup", label: "Pickup location", required: true, placeholder: "Street address or landmark" })}
-          ${U.field({ name: "destination", label: "Destination", required: true, placeholder: "Where are you going?" })}
+          ${U.field({ name: "time", label: "Pickup time", type: "time", required: true, value: "09:30" })}
+          ${U.field({ name: "passengers", label: "Number of passengers", type: "number", required: true, value: "1" })}
         </div>
-        <div class="field"><span class="label">When</span><div class="choice-grid">
-          <label class="choice"><input type="radio" name="when" value="now" checked><strong>As soon as possible</strong><span>Request a ride today</span></label>
-          <label class="choice"><input type="radio" name="when" value="later"><strong>Choose a date</strong><span>Up to 14 days ahead</span></label>
-        </div></div>
-        ${dateField("Ride date", "request")}
+        ${U.textareaField({ name: "notes", label: "Mobility, accessibility or pickup notes (optional)", placeholder: "I use a walking frame. Please meet me at the front gate." })}
         <div class="field-row">
-          ${U.field({ name: "time", label: "Pickup time", type: "time", required: true })}
-          ${U.field({ name: "passengers", label: "Passengers", type: "number", required: true, value: "1" })}
-        </div>
-        ${U.selectField({ name: "access", label: "Accessibility", options: ["No assistance needed", "Mobility aid or walker", "Wheelchair accessible vehicle", "Other assistance"], value: "No assistance needed" })}
-        ${U.textareaField({ name: "notes", label: "Access notes", placeholder: "Anything the driver should know" })}
-        <div class="field-row">
-          ${U.field({ name: "name", label: "Contact name", required: true, placeholder: "Your full name" })}
-          ${U.field({ name: "phone", label: "Phone", type: "tel", required: true, placeholder: "(555) 010-2030" })}
+          ${U.field({ name: "name", label: "Your name", required: true, placeholder: "Jamie Taylor" })}
+          ${U.field({ name: "phone", label: "Phone number", type: "tel", required: true, placeholder: "555-010-0168" })}
         </div>
       `,
-      submitLabel: "Request ride",
-      aside: U.summaryCard("In your request", [["Service", "Shuttle"], ["Cost", "Free (sample)"], ["Review", "Coordinator follow-up"]]) + '<p class="tiny mt-2">No ride is booked and no fare is charged in this prototype.</p>'
+      submitLabel: "Send ride request",
+      note: false,
+      aside: `<div class="aside-card"><h3>Your ride request</h3><span class="chip chip-pending">Choose date &amp; time</span><p class="small mt-2">Pick a date and time on the left. The team confirms the pickup window after review.</p><div class="banner banner-info mt-2">${icon("info")}<div><strong>Before a ride is confirmed</strong><br>The team will discuss driver availability, access needs and any applicable cost. No fare is charged here.</div></div></div>`
     });
   }
 
@@ -762,12 +764,13 @@
   function shuttleRideConfirmation(params) {
     let trip = null;
     if (params && params.get("trip")) trip = D.trips.find(function (t) { return t.id === params.get("trip"); });
-    const ride = S.session.ride || (trip ? { route: trip.route, date: trip.date, pickup: "Community centre", destination: trip.route, name: "Guest" } : {});
+    let ride = S.session.ride || {};
+    if (trip && ride.route !== trip.route) ride = { route: trip.route, date: trip.date, time: trip.time, pickup: "Community centre", destination: trip.route, name: "Guest" };
     const route = ride.route || (ride.pickup ? ride.pickup + " → " + (ride.destination || "Destination") : "Community centre → Destination");
     return U.shell(`
       ${U.pageHead({ back: "/shuttle", backLabel: "Shuttle" })}
       ${U.confirmHero({ pending: true, title: "Ride request received", text: "Your request is awaiting driver assignment. No ride is confirmed and no email or SMS is sent." })}
-      ${U.summaryCard("Ride summary", [["Reference", "SR-" + (trip ? trip.id.slice(-3) : "2085")], ["Route", esc(route)], ["Date", U.formatDate(ride.date || (trip ? trip.date : "2026-11-18"))], ["Pickup time", esc(ride.time || (trip ? trip.time : "10:00 AM"))], ["Passengers", esc(ride.passengers || "1")], ["Status", "Awaiting driver"]])}
+      ${U.summaryCard("Ride summary", [["Reference", esc(ride.reference || "SR-2085 (sample)")], ["Route", esc(route)], ["Date", U.formatDate(ride.date || (trip ? trip.date : "2026-11-18"))], ["Pickup time", esc(ride.time || (trip ? trip.time : "10:00 AM"))], ["Passengers", esc(ride.passengers || "1")], ["Status", "Awaiting driver"]])}
       <div class="banner banner-info mt-2">${icon("info")}<div><strong>Next steps</strong><br>1. Coordinator checks driver availability · 2. You receive a pickup window · 3. Driver details are shared.</div></div>
       <div class="form-actions"><a class="btn btn-primary" href="#/shuttle">Back to Shuttle</a><a class="btn btn-quiet" href="#/admin/requests">See it in the admin demo</a></div>
     `, "/shuttle");
@@ -803,17 +806,21 @@
     return U.shell(`
       ${U.pageHead({ back: "/volunteer", backLabel: "Volunteer opportunities" })}
       ${U.confirmHero({ pending: true, title: "Driver application under review", text: "A coordinator would review your licence and references before approving you. This extra review step is proposed for the full product." })}
-      ${U.summaryCard("Application summary", [["Reference", "DR-1180"], ["Applicant", esc(s.name || "Alex Morgan")], ["Experience", esc(s.experience || "3–10 years")], ["Status", "Under review"]])}
+      ${U.summaryCard("Application summary", [["Reference", esc(s.volunteerId || "V-05 (sample)")], ["Applicant", esc(s.name || "Alex Morgan")], ["Experience", esc(s.experience || "3–10 years")], ["Status", "Under review"]])}
       <div class="form-actions"><button class="btn btn-primary" type="button" data-action="simulate-driver-approval">Simulate approval ${icon("arrowRight")}</button><a class="btn btn-quiet" href="#/shuttle">Back to Shuttle</a></div>
-      <p class="tiny mt-2">The Figma file jumps straight from registration to approved. This prototype adds the missing under-review state.</p>
+      <p class="tiny mt-2">The Figma file jumps straight from registration to approved. This prototype adds the missing under-review state. The application is also listed as Pending in <a href="#/admin/volunteers">Admin → Volunteers</a>.</p>
     `, "/shuttle");
+  }
+
+  function driverName() {
+    return esc((S.session.driverApplication || {}).name || "Alex Morgan");
   }
 
   function shuttleDriverApproved() {
     return U.shell(`
       ${U.pageHead({ back: "/shuttle", backLabel: "Shuttle" })}
       ${U.confirmHero({ title: "You are approved to drive (demo)", text: "Welcome to the shuttle team. Set your availability so a coordinator can assign trips." })}
-      ${U.summaryCard("Driver summary", [["Driver", "Alex Morgan"], ["Status", "Approved"], ["Next step", "Set availability"], ["Orientation", "Complete"]])}
+      ${U.summaryCard("Driver summary", [["Driver", driverName()], ["Status", "Approved"], ["Next step", "Set availability"], ["Orientation", "Complete"]])}
       <div class="form-actions"><a class="btn btn-primary" href="#/shuttle/driver-availability">Set my availability ${icon("arrowRight")}</a><a class="btn btn-quiet" href="#/shuttle">Back to Shuttle</a></div>
     `, "/shuttle");
   }
@@ -822,7 +829,7 @@
     return U.shell(`
       ${U.pageHead({ eyebrow: "Shuttle · Volunteer", title: "My driving availability", intro: "Select the days you can drive and the time window. Availability is a demo saved in this browser.", back: "/volunteer", backLabel: "Volunteer opportunities" })}
       <div class="banner banner-warn">${icon("lock")}<div><strong>Login notice after 5 seconds.</strong> The Figma prototype shows a login notice on a timer. No real login is required here. <button class="btn btn-quiet btn-sm" type="button" data-action="show-login-modal">Preview notice</button></div></div>
-      <form data-form="driver-availability" class="form-layout mt-2" style="grid-template-columns:minmax(0,1fr) 360px">
+      <form data-form="driver-availability" class="form-layout mt-2">
         <div>${availabilityField("Days I can drive", "driverAvail")}
           <div class="field-row">
             ${U.selectField({ name: "from", label: "From", required: true, options: ["8:00 AM", "9:00 AM", "10:00 AM", "12:00 PM"], value: "9:00 AM" })}
@@ -831,7 +838,7 @@
           ${U.textareaField({ name: "notes", label: "Notes", placeholder: "Vehicle type, accessibility, or restrictions" })}
           <div class="form-actions"><button class="btn btn-primary" type="submit">Save availability</button><a class="btn btn-quiet" href="#/shuttle">Cancel</a></div>
         </div>
-        <aside>${U.summaryCard("My availability", [["Driver", "Alex Morgan"], ["Status", "Approved"], ["Pattern", "Weekly"]])}<p class="tiny mt-2">Saving updates a local demo only. No coordinator is notified.</p></aside>
+        <aside>${U.summaryCard("My availability", [["Driver", driverName()], ["Status", "Approved"], ["Pattern", "Weekly"]])}<p class="tiny mt-2">Saving updates a local demo only. No coordinator is notified.</p></aside>
       </form>
     `, "/shuttle");
   }
@@ -841,7 +848,7 @@
     return U.shell(`
       ${U.pageHead({ back: "/shuttle", backLabel: "Shuttle" })}
       ${U.confirmHero({ pending: true, title: "Availability submitted", text: "Your driving availability is pending coordinator review. No real review is happening in this prototype." })}
-      ${U.summaryCard("Availability summary", [["Driver", "Alex Morgan"], ["Days", esc(s.days || "12, 13, 19")], ["Time window", esc((s.from || "9:00 AM") + " – " + (s.to || "2:00 PM"))], ["Status", "Pending review"]])}
+      ${U.summaryCard("Availability summary", [["Driver", driverName()], ["Days", esc(s.days || "12, 13, 19")], ["Time window", esc((s.from || "9:00 AM") + " – " + (s.to || "2:00 PM"))], ["Status", "Pending review"]])}
       <div class="form-actions"><a class="btn btn-primary" href="#/shuttle/driver-availability">Edit availability</a><a class="btn btn-quiet" href="#/shuttle">Back to Shuttle</a></div>
     `, "/shuttle");
   }
@@ -946,7 +953,7 @@
     return U.shell(`
       ${U.pageHead({ eyebrow: "Help at Home · Volunteer", title: "When can you help?", intro: "Choose the days and times you are available. You can change this later.", back: "/volunteer", backLabel: "Volunteer opportunities" })}
       <div class="banner banner-warn">${icon("lock")}<div><strong>Login notice after 5 seconds.</strong> The Figma prototype shows a login notice on a timer. No real login is required here. <button class="btn btn-quiet btn-sm" type="button" data-action="show-login-modal">Preview notice</button></div></div>
-      <form data-form="hah-availability" class="form-layout mt-2" style="grid-template-columns:minmax(0,1fr) 360px">
+      <form data-form="hah-availability" class="form-layout mt-2">
         <div>${availabilityField("Days I can help", "hahAvail")}
           <div class="field-row">
             ${U.selectField({ name: "from", label: "From", required: true, options: ["9:00 AM", "10:00 AM", "12:00 PM", "2:00 PM"], value: "10:00 AM" })}
@@ -983,83 +990,91 @@
 
   function donations() {
     return U.shell(`
-      ${U.pageHead({ eyebrow: "Donations", title: "Support your neighbours", intro: "Every gift helps keep Help at Home free and classes affordable. Give anonymously or as a known donor." })}
+      ${U.pageHead({ eyebrow: "Support your community", title: "A thoughtful gift. A local connection.", intro: "Support the work of Best Community Service. Choose to give anonymously or as a registered donor, with a receipt for your records." })}
       <div class="grid grid-2 mt-3">
-        <article class="card"><div class="card-icon warm">${icon("heart")}</div><h3>Give anonymously</h3><p>A one-time card gift without sharing your identity. You will see a confirmation but no receipt.</p><a class="card-link" href="#/donations/anonymous">Donate anonymously ${icon("arrowRight")}</a></article>
-        <article class="card"><div class="card-icon">${icon("receipt")}</div><h3>Donate as a known donor</h3><p>Share your details and receive a sample receipt for your records.</p><a class="card-link" href="#/donations/registered">Donate with details ${icon("arrowRight")}</a></article>
+        ${badgeCard({ icon: "heart", warm: true, badge: "No identity required", title: "Give anonymously", text: "Make a donation without supplying your name or email. You\u2019ll see a payment confirmation, not a named donor receipt.", link: "Continue anonymously", href: "/donations/anonymous" })}
+        ${badgeCard({ icon: "receipt", badge: "Receipt included", title: "Give as a registered donor", text: "Sign in or share your donor details. Keep a record of your donation and receive a named receipt.", link: "Continue as a donor", href: "/donations/registered" })}
       </div>
-      <div class="section-head"><div><h2>Where your gift goes</h2><p>Sample allocation for the prototype.</p></div></div>
-      <div class="grid grid-3">
-        <div class="card"><div class="card-icon">${icon("house")}</div><h3>Help at Home</h3><p>Keeps practical help free for older neighbours and people with disabilities.</p></div>
-        <div class="card"><div class="card-icon warm">${icon("book")}</div><h3>Classes</h3><p>Materials and volunteer support for Spanish, painting, and crafts.</p></div>
-        <div class="card"><div class="card-icon">${icon("bus")}</div><h3>Shuttle</h3><p>Fuel and maintenance for community trips and on-demand rides.</p></div>
-      </div>
-      <div class="banner banner-info mt-4">${icon("lock")}<div><strong>Demo payments only.</strong> No card is processed and no financial data is stored. Do not enter real card details.</div></div>
+      <div class="callout callout-action mt-4"><div><h3>Know what you\u2019re giving to.</h3><p>Best Community Service supports local spaces, learning, transport and everyday help. Some services have small cost-covering fees; others are free. No donation is required to receive free Help at Home support.</p></div><a class="btn btn-secondary" href="#/ask">Ask the team</a></div>
+      <div class="banner banner-info mt-3">${icon("lock")}<div><strong>Demo payments only.</strong> No card is processed. Do not enter real card details.</div></div>
     `, "/donations");
   }
 
-  function amountFields() {
-    return `<div class="field"><span class="label">Donation amount <span class="req" aria-hidden="true">*</span></span>
-      <div class="choice-grid">
-        <label class="choice"><input type="radio" name="amount" value="10" checked><strong>$10</strong><span>Supplies for a class</span></label>
-        <label class="choice"><input type="radio" name="amount" value="25"><strong>$25</strong><span>A week of ride fuel</span></label>
-        <label class="choice"><input type="radio" name="amount" value="50"><strong>$50</strong><span>An hour of home help</span></label>
-        <label class="choice"><input type="radio" name="amount" value="other"><strong>Other</strong><span>Choose your own amount</span></label>
-      </div>
-      ${U.field({ name: "otherAmount", label: "Other amount", type: "number", placeholder: "Enter amount", hint: "Only used if you choose Other." })}
+  function donorToggle(anonymous) {
+    return `<div class="choice-grid mb-2">
+      ${anonymous
+        ? `<label class="choice"><input type="radio" name="donorType" value="anonymous" checked><strong>Anonymous</strong></label><a class="choice" href="#/donations/registered"><strong>Registered donor</strong></a>`
+        : `<a class="choice" href="#/donations/anonymous"><strong>Anonymous</strong></a><label class="choice"><input type="radio" name="donorType" value="registered" checked><strong>Registered donor</strong></label>`}
     </div>`;
   }
 
-  function cardFields() {
-    return `${U.field({ name: "cardName", label: "Name on card", required: true, placeholder: "Jamie Taylor" })}
-      ${U.field({ name: "cardNumber", label: "Card number", required: true, placeholder: "4242 4242 4242 4242", hint: "Demo only. Never enter a real card number." })}
+  function amountFields() {
+    return `<div class="field"><span class="label">Gift amount <span class="req" aria-hidden="true">*</span></span>
+      <div class="choice-grid choice-grid-4">
+        <label class="choice"><input type="radio" name="amount" value="10"><strong>$10</strong></label>
+        <label class="choice"><input type="radio" name="amount" value="25" checked><strong>$25</strong></label>
+        <label class="choice"><input type="radio" name="amount" value="50"><strong>$50</strong></label>
+        <label class="choice"><input type="radio" name="amount" value="other"><strong>Other amount</strong></label>
+      </div>
+      ${U.field({ name: "otherAmount", label: "Other amount", type: "number", placeholder: "Enter amount", hint: "Only used if you choose Other amount. One-time gift · US dollars shown for illustration." })}
+    </div>`;
+  }
+
+  function cardFields(withName) {
+    return `<h2 class="form-section">Pay by card</h2>
+      <p class="tiny">Prototype only \u2014 do not enter real card information.</p>
+      ${withName ? U.field({ name: "cardName", label: "Name on card", required: true, placeholder: "Jamie Taylor" }) : ""}
+      ${U.field({ name: "cardNumber", label: "Card number", required: true, placeholder: "4242 4242 4242 4242" })}
       <div class="field-row">
-        ${U.field({ name: "expiry", label: "Expiry", required: true, placeholder: "MM / YY" })}
-        ${U.field({ name: "cvc", label: "CVC", required: true, placeholder: "123" })}
+        ${U.field({ name: "expiry", label: "Expiry date", required: true, placeholder: "MM / YY" })}
+        ${U.field({ name: "cvc", label: "Security code", required: true, placeholder: "123" })}
       </div>`;
+  }
+
+  function donationAside(title, badge, text, note) {
+    return `<div class="aside-card"><h3>${title}</h3><span class="chip chip-pending">${badge}</span>
+      <div class="summary-row mt-2"><span class="k">One-time donation</span><span class="v" data-donate-amount>$25.00</span></div>
+      <div class="summary-row summary-total"><span class="k">Total</span><span class="v" data-donate-amount>$25.00</span></div>
+      <p class="small mt-2">${text}</p><p class="tiny">${note}</p></div>`;
   }
 
   function donateAnonymous() {
     return formShell({
-      eyebrow: "Donations · Anonymous",
       title: "Give anonymously",
-      intro: "Make a one-time gift without sharing your identity. You will see a confirmation but no receipt.",
+      intro: "Choose your amount and payment method. No name, email or donor account is required.",
       back: "/donations",
-      backLabel: "Donations",
+      backLabel: "Back to Donations",
       formId: "donate-anonymous",
-      body: amountFields() + cardFields() + U.checkField({ name: "consent", label: "I understand this is a demo and no charge will be made.", required: true }),
-      submitLabel: "Donate (demo)",
+      body: `<h2 class="form-section">Your gift</h2>${donorToggle(true)}${amountFields()}${cardFields(false)}
+        <div class="banner banner-info mt-2">${icon("info")}<div><strong>Prefer a named receipt?</strong><br>Choose Registered donor to provide your donor details before giving.</div></div>`,
+      submitLabel: '<span data-donate-label>Donate $25</span>',
       note: false,
-      aside: U.summaryCard("Anonymous gift", [["Receipt", "None"], ["Email", "Not collected"], ["Payment", "Sample card"]]) + '<p class="tiny mt-2">No identity, card, or donation data is stored.</p>'
+      aside: donationAside("Your donation", "Anonymous donor", "You\u2019ll see a payment confirmation after giving. No named donor receipt or email receipt is created for this anonymous path.", "Anonymous means no donor identity is requested here. Only the amount and last four card digits are kept, in this browser.")
     });
   }
 
   function donateRegistered() {
     return formShell({
-      eyebrow: "Donations · Known donor",
-      title: "Donate with your details",
-      intro: "Share your details to receive a sample receipt for your records.",
+      title: "Give as a registered donor",
+      intro: "Your details connect this donation to your donor record and receipt. Already registered? Sign in above.",
       back: "/donations",
-      backLabel: "Donations",
+      backLabel: "Back to Donations",
       formId: "donate-registered",
-      body: `
+      body: `<h2 class="form-section">Donor details</h2>${donorToggle(false)}
         <div class="field-row">
           ${U.field({ name: "name", label: "Full name", required: true, placeholder: "Jamie Taylor" })}
-          ${U.field({ name: "email", label: "Email", type: "email", required: true, placeholder: "you@example.com" })}
+          ${U.field({ name: "email", label: "Receipt email", type: "email", required: true, placeholder: "jamie.taylor@example.org" })}
         </div>
-        ${amountFields()}${cardFields()}
-        ${U.checkField({ name: "receipt", label: "Send me a sample receipt by email.", checked: true })}
-        ${U.checkField({ name: "consent", label: "I understand this is a demo and no charge will be made.", required: true })}
-      `,
-      submitLabel: "Donate (demo)",
+        ${U.field({ name: "address", label: "Postal address (optional)", placeholder: "14 Willow Lane" })}
+        ${U.checkField({ name: "useDetails", label: "Use these details for my donor record and donation receipt.", checked: true, required: true })}
+        ${amountFields()}${cardFields(true)}`,
+      submitLabel: '<span data-donate-label>Donate $25</span>',
       note: false,
-      aside: U.summaryCard("Known donor", [["Receipt", "Sample"], ["Email", "Demo only"], ["Payment", "Sample card"]]) + '<p class="tiny mt-2">No identity, card, or donation data is stored.</p>'
+      aside: donationAside("Your donation &amp; receipt", "Registered donor", "Your confirmation includes a named receipt for your records.", "Receipt wording is illustrative. No tax treatment is stated in this prototype.")
     });
   }
 
   function donationAmountFromSession(s) {
-    const other = Number(s.otherAmount);
-    if (s.amount === "other" && other > 0) return other;
     return Number(s.amount) || 25;
   }
 
@@ -1069,7 +1084,7 @@
     return U.shell(`
       ${U.pageHead({ back: "/donations", backLabel: "Donations" })}
       ${U.confirmHero({ title: "Thank you for your gift", text: "Your anonymous donation is confirmed in this demo. No card was charged." })}
-      ${U.summaryCard("Donation summary", [["Reference", "DN-7712"], ["Amount", money(amount)], ["Card", "•••• 4242"], ["Date", "Dec 3, 2026"], ["Receipt", "None (anonymous)"]])}
+      ${U.summaryCard("Donation summary", [["Reference", esc(s.reference || "D-9007 (sample)")], ["Amount", money(amount)], ["Card", "•••• " + esc(s.last4 || "4242")], ["Date", U.formatDate(s.date || "2026-12-03")], ["Receipt", "None (anonymous)"]])}
       <div class="banner banner-info mt-2">${icon("lock")}<div>Anonymous gifts do not collect a name or email, so no receipt is issued. This is a demo confirmation only.</div></div>
       <div class="form-actions"><a class="btn btn-primary" href="#/donations">Back to Donations</a><a class="btn btn-quiet" href="#/">Home</a></div>
     `, "/donations");
@@ -1088,7 +1103,7 @@
             <h2>Donation receipt</h2>
             <p class="small">Sample receipt · not a tax document</p>
             <hr class="divider">
-            ${U.summaryCard("Receipt details", [["Receipt number", "RC-2026-0042"], ["Donor", esc(s.name || "Jamie Taylor")], ["Email", esc(s.email || "you@example.com")], ["Date", "Dec 3, 2026"], ["Payment", "Card •••• 4242"]], { label: "Amount", value: money(amount) })}
+            ${U.summaryCard("Receipt details", [["Receipt number", esc(s.receiptNumber || "RC-2026-0042")], ["Donor", esc(s.name || "Jamie Taylor")], ["Email", esc(s.email || "you@example.com")], ["Date", U.formatDate(s.date || "2026-12-03")], ["Payment", "Card •••• " + esc(s.last4 || "4242")]], { label: "Amount", value: money(amount) })}
             <p class="tiny mt-2">Thank you for supporting free Help at Home visits and affordable classes. This receipt is generated by a prototype and has no legal or tax value.</p>
           </div>
         </div>

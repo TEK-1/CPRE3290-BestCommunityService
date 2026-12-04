@@ -81,8 +81,8 @@ Hash routing is used so the site works from the filesystem without server rewrit
 | --- | --- |
 | Accounts and sign-in | Mock only; any values open the demo. No password is checked. |
 | Admin/staff access | Demo role buttons; no authorization is enforced. |
-| Form submissions | Validated in the browser, then shown as confirmation screens. Nothing is sent. |
-| Card payments | Sample fields only. No card is charged and no card data is stored. |
+| Form submissions | Validated in the browser, then shown as confirmation screens. Ride requests, driver applications, Help at Home requests, room bookings, and donations are also added to the mock Admin portal (this browser only). Nothing is sent. |
+| Card payments | Sample fields with format checks (number length, expiry, CVC). No card is charged; only the last four digits are kept, in this browser. |
 | Donation receipts | Plain-text file generated in the browser. Not a tax document. |
 | Database records | Seed data plus `localStorage` / `sessionStorage`. Clear browser storage to reset. |
 | Emails, SMS, notifications | Not sent. |
@@ -120,6 +120,8 @@ docs/
 ## Requirements and planning
 
 - `docs/Requirements-Screen-Map.md` — requirement ID, screen, expected behaviour, WBS ID, and acceptance check
+- `docs/Build-Plan.md` — Step 4 work packages, stack, hosting, definition of done
+- `docs/Build-Log.md` — Step 5 changes per package and test results (screenshots in `docs/screenshots/step5/`)
 - `docs/Scope Statement.md` — deliverables, exclusions, constraints
 - `docs/Requirements.md` — requirement bullets
 - `docs/WBS.md` — work breakdown structure
