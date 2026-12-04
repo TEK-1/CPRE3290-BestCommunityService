@@ -52,7 +52,7 @@
   }
 
   function logoMark() {
-    return '<span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="7" r="3.2"/><path d="M16 1.5v1.5M9.8 4.2l1 1.1M22.2 4.2l-1 1.1"/><path d="M6 17 16 9l10 8"/><path d="M8 16v11h16V16"/><path d="M13 27v-6h6v6"/><path d="M10 20c1.5-1.3 3-1.3 4.5 0M17.5 20c1.5-1.3 3-1.3 4.5 0"/></svg></span>';
+    return '<span class="brand-mark" aria-hidden="true"><img src="assets/img/logo.svg" alt=""></span>';
   }
 
   function esc(value) {
@@ -97,41 +97,32 @@
   ];
 
   function header(active) {
-    const links = NAV.map(function (item) {
+    const links = NAV.slice(0, 5).map(function (item) {
       const href = item[0];
       const label = item[1];
       const current = active === href || (href !== "/" && active && active.indexOf(href) === 0);
       return '<a href="#' + href + '"' + (current ? ' aria-current="page"' : "") + ">" + label + "</a>";
     }).join("");
-    return '<header class="site-header">' +
+    const routeName = active === "/" ? "Home" : active === "/event-services" ? "Room" : ({ "/help-at-home": "Help at Home", "/signin": "Sign in", "/signup": "Sign up" }[active] || (active || "").split("/").filter(Boolean).pop() || "Home");
+    return '<div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><strong>Best Community Service / ' + esc(routeName) + '</strong><span>PROTOTYPE · SPONSOR APPROVAL REQUIRED BEFORE DEVELOPMENT</span></div><header class="site-header">' +
       '<div class="header-inner">' +
         '<a class="brand" href="#/" aria-label="Best Community Service home">' + logoMark() +
-          '<span class="brand-name">Best Community<span>Service</span></span>' +
+          '<span class="brand-name">Best Community<br>Service</span>' +
         "</a>" +
         '<button class="btn btn-quiet btn-sm menu-toggle" data-action="toggle-menu" aria-expanded="false" aria-controls="main-nav">' + icon("menu") + " Menu</button>" +
         '<nav class="main-nav" id="main-nav" aria-label="Main">' + links +
-          '<span class="header-cta"><a class="btn btn-primary" href="#/volunteer">Get involved</a></span>' +
+          '<span class="header-cta"><a class="btn btn-quiet" href="#/signin">Sign in</a></span>' +
         "</nav>" +
       "</div>" +
     "</header>";
   }
 
   function footer() {
-    return '<footer class="site-footer">' +
-      '<div class="footer-inner">' +
-        "<div>" +
-          '<a class="brand" href="#/" style="color:#fff">' + logoMark() + '<span class="brand-name" style="color:#fff">Best Community<span style="color:#ffe07a">Service</span></span></a>' +
-          "<p class=\"mt-2\">A fictional non-profit prototype. Neighbours supporting neighbours through practical services, classes, and shared meals.</p>" +
-        "</div>" +
-        '<div><h4>Services</h4><ul class="footer-links"><li><a href="#/event-services">Event Services</a></li><li><a href="#/classes">Classes</a></li><li><a href="#/shuttle">Shuttle</a></li><li><a href="#/help-at-home">Help at Home</a></li><li><a href="#/donations">Donations</a></li></ul></div>' +
-        '<div><h4>Get in touch</h4><ul class="footer-links"><li><a href="#/ask">Contact the team</a></li><li><a href="#/volunteer">Volunteer</a></li><li><a href="#/signin">Sign in</a></li><li><a href="#/admin">Admin / staff demo</a></li></ul><p class="tiny" style="color:#b9c7b5;margin-top:.75rem">Demo data only. No real payments or personal data.</p></div>' +
-      "</div>" +
-      '<div class="footer-bottom"><span>© 2026 Best Community Service (fictional).</span><span><a href="#/ask">Accessibility</a> · <a href="#/ask">Privacy</a> · Prototype</span></div>' +
-    "</footer>";
+    return '<footer class="site-footer"><strong>Best Community Service · Neighbors helping neighbors</strong><nav aria-label="Support"><a href="#/ask">Contact the team</a><a href="#/ask">Accessibility</a><a href="#/ask">Privacy</a></nav></footer>';
   }
 
   function shell(content, active) {
-    return prototypeStrip() + header(active) + '<main id="main" class="page">' + content + "</main>" + footer();
+    return header(active) + '<main id="main" class="page">' + content + "</main>" + footer();
   }
 
   const ADMIN_NAV = [

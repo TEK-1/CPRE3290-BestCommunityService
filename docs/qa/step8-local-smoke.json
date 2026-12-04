@@ -1,7 +1,7 @@
 {
   "label": "local",
   "baseUrl": "http://127.0.0.1:8080/",
-  "testedAt": "2026-12-04T05:49:18.989Z",
+  "testedAt": "2026-12-04T07:21:03.725Z",
   "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "checks": [
     {
@@ -22,7 +22,7 @@
     {
       "name": "Homepage renders title, H1, main landmark and navigation",
       "status": "Pass",
-      "detail": "title=\"Neighbours helping neighbours, every day. · Best Community Service\", h1=\"Neighbours helping neighbours, every day.\", nav=7"
+      "detail": "title=\"Uplifting our community. · Best Community Service\", h1=\"Uplifting our community.\", nav=6"
     },
     {
       "name": "Stylesheet is applied",
@@ -32,7 +32,7 @@
     {
       "name": "JavaScript booted and rendered the app",
       "status": "Pass",
-      "detail": "2282 characters of rendered content"
+      "detail": "1945 characters of rendered content"
     },
     {
       "name": "Header navigation reaches all five service areas",
@@ -42,12 +42,12 @@
     {
       "name": "No broken image requests",
       "status": "Pass",
-      "detail": "0 <img> element(s), 0 broken"
+      "detail": "12 <img> element(s), 0 broken"
     },
     {
       "name": "Design image assets are shipped",
-      "status": "Known gap",
-      "detail": "0 image files — known Step 6 limitation; hero/cards use gradient panels"
+      "status": "Pass",
+      "detail": "img\\icon-armchair.svg, img\\icon-arrow-right.svg, img\\icon-book.svg, img\\icon-bus.svg, img\\icon-calendar-check.svg, img\\icon-calendar-plus.svg, img\\icon-car-front.svg, img\\icon-check-confirm.svg, img\\icon-check.svg, img\\icon-chevron-left.svg, img\\icon-chevron-right.svg, img\\icon-circle-help.svg, img\\icon-eye.svg, img\\icon-hand-heart.svg, img\\icon-heart-handshake.svg, img\\icon-house-heart.svg, img\\icon-house.svg, img\\icon-info-alt.svg, img\\icon-info.svg, img\\icon-receipt-text.svg, img\\icon-utensils.svg, img\\logo-alt.svg, img\\logo.svg, img\\photo-classes.png, img\\photo-donations.png, img\\photo-help.png, img\\photo-neighbors.png, img\\photo-room.png, img\\photo-service.png, img\\photo-shuttle.png, img\\sunlight.svg"
     },
     {
       "name": "Inner pages survive cold load and hard refresh",
@@ -111,9 +111,9 @@
     }
   ],
   "totals": {
-    "pass": 19,
+    "pass": 20,
     "fail": 0,
-    "knownGap": 1,
+    "knownGap": 0,
     "notRun": 1,
     "total": 21
   },
@@ -126,6 +126,166 @@
       "mime": "text/css"
     },
     {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/sunlight.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-house.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-neighbors.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-book.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-bus.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-house-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-heart-handshake.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-service.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-room.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-armchair.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-utensils.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-classes.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-hand-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-calendar-plus.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-shuttle.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-car-front.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-calendar-check.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-help.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-receipt-text.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-donations.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
       "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
       "status": 200,
       "mime": "text/javascript"
@@ -141,14 +301,84 @@
       "mime": "text/javascript"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
       "status": 200,
       "mime": "text/javascript"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/app.js",
-      "status": 200,
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 304,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 304,
       "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-heart-handshake.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/sunlight.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-neighbors.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-house.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-book.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-bus.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-house-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-service.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
     },
     {
       "url": "http://127.0.0.1:8080/assets/css/styles.css",
@@ -181,34 +411,29 @@
       "mime": "text/javascript"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
       "status": 200,
-      "mime": "text/css"
+      "mime": "image/svg+xml"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
       "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
       "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
       "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
       "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/app.js",
-      "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
       "url": "http://127.0.0.1:8080/assets/css/styles.css",
@@ -241,9 +466,29 @@
       "mime": "text/javascript"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
       "status": 200,
-      "mime": "text/css"
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
     },
     {
       "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
@@ -272,33 +517,28 @@
     },
     {
       "url": "http://127.0.0.1:8080/assets/css/styles.css",
-      "status": 200,
+      "status": 304,
       "mime": "text/css"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
       "status": 200,
-      "mime": "text/javascript"
+      "mime": "image/svg+xml"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
       "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
       "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
       "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/views.js",
-      "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
       "url": "http://127.0.0.1:8080/assets/css/styles.css",
@@ -316,64 +556,9 @@
       "mime": "text/javascript"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
       "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/views.js",
-      "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/app.js",
-      "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/css/styles.css",
-      "status": 200,
-      "mime": "text/css"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
-      "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/state.js",
-      "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/ui.js",
-      "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/app.js",
-      "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/views.js",
-      "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/css/styles.css",
-      "status": 200,
-      "mime": "text/css"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
-      "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/state.js",
-      "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
       "url": "http://127.0.0.1:8080/assets/js/ui.js",
@@ -391,34 +576,29 @@
       "mime": "text/javascript"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
       "status": 200,
-      "mime": "text/css"
+      "mime": "image/svg+xml"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
       "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
       "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
       "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
       "status": 200,
-      "mime": "text/javascript"
-    },
-    {
-      "url": "http://127.0.0.1:8080/assets/js/views.js",
-      "status": 200,
-      "mime": "text/javascript"
+      "mime": "font/ttf"
     },
     {
       "url": "http://127.0.0.1:8080/assets/css/styles.css",
@@ -451,6 +631,86 @@
       "mime": "text/javascript"
     },
     {
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
       "url": "http://127.0.0.1:8080/assets/css/styles.css",
       "status": 200,
       "mime": "text/css"
@@ -481,6 +741,236 @@
       "mime": "text/javascript"
     },
     {
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 304,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-house-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-help.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-hand-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-calendar-check.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-hand-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-help.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-house-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-calendar-check.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
       "url": "http://127.0.0.1:8080/assets/css/styles.css",
       "status": 200,
       "mime": "text/css"
@@ -511,9 +1001,29 @@
       "mime": "text/javascript"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
       "status": 200,
-      "mime": "text/css"
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
     },
     {
       "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
@@ -542,8 +1052,38 @@
     },
     {
       "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 304,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
       "status": 200,
       "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
     },
     {
       "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
@@ -556,7 +1096,7 @@
       "mime": "text/javascript"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
       "status": 200,
       "mime": "text/javascript"
     },
@@ -566,9 +1106,64 @@
       "mime": "text/javascript"
     },
     {
-      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
       "status": 200,
       "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/sunlight.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-neighbors.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-house.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-book.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-bus.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-house-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/icon-heart-handshake.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/img/photo-service.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
     }
   ],
   "screenshots": [

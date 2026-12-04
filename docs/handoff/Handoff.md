@@ -230,6 +230,10 @@ The Step 6 re-run also confirmed 51/51 routes render, 0 console/network errors, 
 
 ## 8. Mocked functionality
 
+### Figma fidelity update (4 Dec 2026)
+
+The public site shell, home page, and five service hubs were revised against the supplied Figma frames. The site now bundles the specified Lora/Lato weights and original Figma photo/icon assets; the Figma browser chrome, navigation, footer, palette, typography, spacing, and card treatments are implemented in the website. Router and demo flows were retained. Local verification: Step 7 **9/9 pass**, Step 8 **20 pass / 0 fail / 0 known gaps / 1 public-only check not run**, and JavaScript syntax checks pass. Updated captures are in `docs/screenshots/step8/local-*.png`. This source change still requires a successful Pages deployment and live check.
+
 | Behaviour | What actually happens |
 |---|---|
 | Accounts and sign-in | Any values open the demo. No password is checked and no real session is created. |
@@ -245,13 +249,13 @@ The Step 6 re-run also confirmed 51/51 routes render, 0 console/network errors, 
 
 ## 9. Known bugs and limitations
 
-- **Fonts are not shipped.** CSS declares Lora/Lato but has no `@font-face` or import; the live site uses fallback fonts.
-- **No image assets.** There are zero `<img>` elements and no image files. Gradient panels stand in for photography.
+- **Live deployment not yet verified for the Figma-fidelity update.** The prior live deployment predates the current code and does not include its fonts or photography until the new Pages workflow completes.
+- **The original-screen comparison is not yet pixel-diff sign-off for every form/confirmation and admin screen.** Shared chrome and the public hubs have been aligned; review remaining individual screens against their frame captures before claiming complete pixel parity.
 - **Class and volunteer-class registrations do not appear in the Admin portal.** Shuttle, Help at Home, Event Services, and Donations do.
 - **Admin Reports CSV totals have not been verified against a manual count.**
 - **Authentication is a stub.** Sign-in returns home; there is no dashboard, sign-out, password reset, or protected route.
 - **No loading, empty, or server-error states.** Only field-level validation is implemented; there are no 404/500 or payment-failure screens.
-- **Visual fidelity is not pixel-verified.** Missing photos and fonts, plus header/footer differences, guarantee a non-zero Figma diff. The donations hub is the largest divergence and needs human review.
+- **Responsive mobile design has no matching Figma reference frame.** Responsive behavior is preserved but needs human review at device widths.
 - **No mobile Figma design exists.** Responsive CSS was added, but there is no 375 px design to compare against.
 - **Chrome-only verification.** No screen-reader, contrast, or cross-browser certification.
 - **No build step, linter, or automated test suite.** Checks are scripts run manually against Chrome.
@@ -262,8 +266,8 @@ The Step 6 re-run also confirmed 51/51 routes render, 0 console/network errors, 
 
 ## 10. Outstanding work
 
-1. Get human visual sign-off against the Figma frames, starting with the donations hub and the site-wide header/footer.
-2. Add Lora/Lato font files (or formally accept the fallback) and add the missing image assets.
+1. Deploy this Figma-fidelity update and verify the live site and asset/font requests.
+2. Finish human visual review of all remaining form, confirmation, and admin screens against their Figma frames.
 3. Wire class and volunteer-class registrations into the mock Admin portal.
 4. Verify Admin → Reports CSV totals against a manual count.
 5. Add automated CI checks (syntax, smoke, accessibility) if the prototype continues.

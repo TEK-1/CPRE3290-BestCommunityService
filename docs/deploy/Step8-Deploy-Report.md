@@ -1,5 +1,19 @@
 # Step 8 — Deploy Report
 
+## Figma-fidelity remediation addendum — 4 Dec 2026
+
+The original Figma screens were inspected with `get_design_context` and `get_screenshot`. The public shell, homepage, and Event Services, Classes, Shuttle, Help at Home, and Donations hubs were updated in the website implementation (not just in this report). The work includes locally bundled Lora 400/600 and Lato 400/700 font files, Figma logo and original photographs/icons, the browser strip/navigation/footer, home and service-hub layouts, and responsive styles. The existing hash router, forms, demo behavior, and service links remain in place.
+
+Local verification after the changes:
+
+- JavaScript syntax checks: pass (`ui.js`, `views.js`, `app.js`).
+- Step 7 refresh check: **9/9 routes pass**, including hard refresh and storage-cleared donation form.
+- Step 8 local smoke: **20 pass, 0 fail, 0 known gaps, 1 not run** (the public-only check is inapplicable to localhost).
+- Updated local screenshots: [`local-home.png`](../screenshots/step8/local-home.png), [`local-classes-calendar-after-reload.png`](../screenshots/step8/local-classes-calendar-after-reload.png), and [`local-shuttle-confirmation.png`](../screenshots/step8/local-shuttle-confirmation.png).
+- Updated hub comparisons: [`local-event-hub.png`](../screenshots/step8/local-event-hub.png), [`local-classes-hub.png`](../screenshots/step8/local-classes-hub.png), [`local-shuttle-hub.png`](../screenshots/step8/local-shuttle-hub.png), [`local-help-hub.png`](../screenshots/step8/local-help-hub.png), and [`local-donations-hub.png`](../screenshots/step8/local-donations-hub.png).
+
+The revised site has not yet been deployed/verified live. Do not treat the earlier deployment evidence below as verification of these new files; replace this addendum with the actual workflow run and live smoke results after deployment.
+
 **Status:** **Deployed and verified**
 **Date:** Fri, Dec 4, 2026 · 00:01–00:29 CST (06:01–06:29 UTC)
 **Deployment URL:** <https://tek-1.github.io/CPRE3290-BestCommunityService/>

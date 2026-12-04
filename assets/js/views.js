@@ -59,65 +59,53 @@
     </article>`;
   }
 
+  function figmaHub(o) {
+    return U.shell(`<section class="service-hub">
+      <div class="service-hub-intro"><div><p class="eyebrow">${esc(o.eyebrow)}</p><h1>${esc(o.title)}</h1><p>${esc(o.intro)}</p><a class="hub-prompt" href="#hub-choices">How can we help you today? ↓</a></div><img src="assets/img/${esc(o.photo)}" alt="${esc(o.alt || "Community members together")}"></div>
+      <div class="hub-choice-grid" id="hub-choices">${o.cards.map(c=>`<article class="hub-choice"><div class="hub-choice-top"><img src="assets/img/${esc(c.icon)}" alt=""><span>${esc(c.badge)}</span></div><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p><a href="#${esc(c.href)}">${esc(c.link)} →</a></article>`).join("")}</div>
+      <div class="hub-callout"><div><h2>${esc(o.calloutTitle)}</h2><p>${esc(o.callout)}</p></div><a class="btn btn-quiet" href="#${esc(o.calloutHref || "/ask")}">${esc(o.calloutLink || "Ask the team")}</a></div>
+    </section>`, o.active);
+  }
+
   /* ---------------------------------------------------------------- Home */
 
   function home() {
-    const services = [
-      { icon: "calendar", title: "Event Services", text: "Book the hall for a wedding, meeting, or memorial — then add equipment or catering.", href: "/event-services", link: "Explore Event Services" },
-      { icon: "book", title: "Classes", text: "Spanish, painting, and arts and crafts led by volunteer teachers.", href: "/classes", link: "Browse classes" },
-      { icon: "bus", title: "Shuttle", text: "Scheduled trips and on-demand rides for appointments, shopping, and social outings.", href: "/shuttle", link: "Plan a ride" },
-      { icon: "house", title: "Help at Home", text: "Free practical help for older neighbours and people with disabilities.", href: "/help-at-home", link: "Request help" },
-      { icon: "heart", title: "Donations", text: "Support free services with a one-time gift, anonymously or as a known donor.", href: "/donations", link: "Make a donation" },
-      { icon: "handHeart", title: "Volunteer", text: "Teach, drive, or help at home. Give a little time; make a big difference.", href: "/volunteer", link: "Get involved" }
-    ];
     return U.shell(`
-      <section class="hero">
-        <div class="hero-copy">
-          <div class="eyebrow">Best Community Service</div>
-          <h1>Neighbours helping neighbours, every day.</h1>
-          <p class="lede">One friendly place to book a space, join a class, catch a ride, ask for a hand at home, or support the work.</p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" type="button" data-scroll="services">Explore services ${icon("arrowRight")}</button>
-            <a class="btn btn-secondary" href="#/volunteer">Volunteer with us</a>
-          </div>
-          <div class="pill-row mt-3">
-            <span class="pill">${icon("shield")} Free Help at Home</span>
-            <span class="pill">${icon("users")} Volunteer-led</span>
-            <span class="pill">${icon("house")} Local</span>
-          </div>
+      <section class="figma-home-hero">
+        <img class="sunlight-art" src="assets/img/sunlight.svg" alt="">
+        <div class="figma-home-intro"><div class="figma-home-copy">
+          <div class="eyebrow">Neighbors helping neighbors</div>
+          <h1>Uplifting our community.</h1>
+          <p>Find practical help, bring people together or learn something new. <strong>Best Community Service</strong> connects local people with services and ways to give back.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#/event-services">Explore all services ↓</a><a class="text-action" href="#services">View combined options ↓</a></div>
         </div>
-        <div class="hero-art"><div class="scene">${icon("handHeart")}<p>A place to belong.</p></div></div>
+        <img class="figma-hero-photo" src="assets/img/photo-neighbors.png" alt="Neighbors learning together"></div>
       </section>
 
-      <section id="services">
-        <div class="section-head"><div><h2>What we offer</h2><p>Seven service areas, one community.</p></div></div>
-        <div class="grid grid-3">${services.map(serviceCard).join("")}</div>
-      </section>
-
-      <section>
-        <div class="section-head"><div><h2>Combine services</h2><p>Package a room, ride, and catering in one request.</p></div></div>
-        <div class="grid grid-3">
-          <article class="card card-warm"><div class="card-icon warm">${icon("sparkles")}</div><h3>Coordinated Events</h3><p>Event space plus guest pickup and drop-off.</p><a class="card-link" href="#/packages/coordinated">Request a plan ${icon("arrowRight")}</a></article>
-          <article class="card card-warm"><div class="card-icon warm">${icon("book")}</div><h3>Class Visit</h3><p>A class session with shuttle travel for your group.</p><a class="card-link" href="#/packages/class-visit">Plan a class visit ${icon("arrowRight")}</a></article>
-          <article class="card card-warm"><div class="card-icon warm">${icon("utensils")}</div><h3>Hosted Gathering</h3><p>Room, equipment, and catering for a celebration.</p><a class="card-link" href="#/packages/hosted">Plan a gathering ${icon("arrowRight")}</a></article>
+      <section class="figma-directory" id="services">
+        <div class="directory-head"><p>Interested community member, volunteer, or donor? Find how you can get involved!</p><h2>What can we help you with?</h2></div>
+        <h3 class="directory-group">Services for our community</h3>
+        <div class="figma-card-row">
+          ${[
+            ["house","Fee-based","Host an Event","A place for weddings, meetings, funerals and community gatherings.","Request a space →","/event-services"],
+            ["book","Volunteer-led","Classes","Learn Spanish, enjoy arts and crafts or try painting.","Browse classes →","/classes"],
+            ["bus","Local travel","Shuttle","Request a ride or explore scheduled shuttle trips.","Plan a ride →","/shuttle"],
+            ["house-heart","Free service","Help at Home","Cleaning and practical help for older adults and people with disabilities.","Request free help →","/help-at-home"]
+          ].map(x=>`<article class="figma-service-card"><div class="figma-card-top"><img src="assets/img/icon-${x[0]}.svg" alt=""><span>${x[1]}</span></div><h3>${x[2]}</h3><p>${x[3]}</p><a href="#${x[5]}">${x[4]}</a></article>`).join("")}
+        </div>
+        <h3 class="directory-group">Give back to our community</h3>
+        <div class="figma-card-row figma-giveback">
+          <article class="figma-service-card"><div class="figma-card-top"><img src="assets/img/icon-heart-handshake.svg" alt=""><span>Give your support</span></div><h3>Donations</h3><p>Give anonymously or register as a donor to receive a receipt.</p><a href="#/donations">Ways to donate →</a></article>
+          <article class="figma-service-card"><div class="figma-card-top"><img src="assets/img/icon-heart-handshake.svg" alt=""><span>Give your time</span></div><h3>Volunteer</h3><p>Share your time and skills to support neighbors and community activities.</p><a href="#/volunteer">Become a volunteer →</a></article>
         </div>
       </section>
 
-      <section>
-        <div class="section-head"><div><h2>How it works</h2><p>Simple, friendly, and local.</p></div></div>
-        <div class="steps">
-          <div class="step"><h3>Choose a service</h3><p>Browse Event Services, Classes, Shuttle, Help at Home, or Donations.</p></div>
-          <div class="step"><h3>Share the details</h3><p>Complete a short request form. Required fields are marked.</p></div>
-          <div class="step"><h3>We confirm</h3><p>A coordinator reviews the request and follows up with next steps.</p></div>
-        </div>
-      </section>
-
-      <section class="mt-4">
-        <div class="callout">
-          <div class="card-icon">${icon("mail")}</div>
-          <div><h3>Not sure where to start?</h3><p>Ask the team and a real person would get back to you. In this prototype the form is a demo only.</p><a class="card-link" href="#/ask">Ask the team ${icon("arrowRight")}</a></div>
-        </div>
-      </section>
+      <section class="figma-packages" id="packages"><h2>More than one need? Explore our packages and bundles!</h2><p>These package ideas are customizable requests, not fixed-price products. Add or remove services to suit your plans. Our team reviews dates, availability and arrangements before confirming anything.</p>
+      <div class="figma-card-row package-row">${[
+        ["photo-service.png","Hosted Gathering Bundle","Bring the room, setup and meal into one request for your gathering.","Plan a hosted gathering →","/packages/hosted"],
+        ["photo-neighbors.png","Class Visit Plan Package","Tell us which class interests you and what travel help you need.","Plan a class visit →","/packages/class-visit"],
+        ["photo-service.png","Coordinated Events Package","Start with a space and the equipment your occasion needs.","Plan event essentials →","/packages/coordinated"]
+      ].map(x=>`<article class="package-card"><img src="assets/img/${x[0]}" alt=""><div><h3>${x[1]}</h3><p>${x[2]}</p><a href="#${x[4]}">${x[3]}</a></div></article>`).join("")}</div></section>
     `, "/");
   }
 
@@ -125,7 +113,7 @@
 
   function signin() {
     return U.shell(`
-      <div class="form-layout page-mid" style="margin:0 auto">
+      <div class="auth-layout">
         <div>
           ${U.pageHead({ eyebrow: "Welcome back", title: "Sign in", intro: "Access your requests, volunteer schedule, and donations." })}
           <div class="form-card">
@@ -342,21 +330,11 @@
   /* -------------------------------------------------------------- Classes */
 
   function classes() {
-    return U.shell(`
-      ${U.pageHead({ eyebrow: "Learn together", title: "Classes at the community building", intro: "Small, friendly classes led by volunteer teachers. Browse what is coming up, or volunteer to teach." })}
-      <div class="grid grid-3 mt-3">
-        <article class="card"><div class="card-icon">${icon("calendarCheck")}</div><h3>Find a class</h3><p>See the read-only calendar and choose a session that suits you.</p><a class="card-link" href="#/classes/calendar">Browse the calendar ${icon("arrowRight")}</a></article>
-        <article class="card"><div class="card-icon warm">${icon("book")}</div><h3>Teach a class</h3><p>Share a skill. We help with the room, materials, and sign-ups.</p><a class="card-link" href="#/classes/volunteer-registration">Apply to teach ${icon("arrowRight")}</a></article>
-        <article class="card"><div class="card-icon">${icon("users")}</div><h3>Manage my schedule</h3><p>Volunteer teachers can review and add upcoming sessions.</p><a class="card-link" href="#/classes/volunteer-scheduling">Open my schedule ${icon("arrowRight")}</a></article>
-      </div>
-      <div class="section-head"><div><h2>Coming up</h2><p>November 2026 · sample sessions</p></div><a class="btn btn-quiet btn-sm" href="#/classes/calendar">Full calendar</a></div>
-      <div class="class-list">
-        ${D.classes.slice(0, 4).map(function (c) {
-          return `<div class="class-item"><div><h4>${esc(c.title)}</h4><div class="meta">${esc(c.dateLabel)} · ${esc(c.time)} · ${esc(c.location)}</div></div><div class="cta"><span class="chip chip-neutral">${money(c.cost)}</span> <a class="btn btn-secondary btn-sm" href="#/classes/${c.id}">Details</a></div></div>`;
-        }).join("")}
-      </div>
-      <div class="callout mt-4"><div class="card-icon">${icon("info")}</div><div><h3>Free and fee-based</h3><p>Classes have a small fee to cover materials. Help at Home is always free. Fee-based services are shown clearly before you confirm.</p></div></div>
-    `, "/classes");
+    return figmaHub({active:"/classes",eyebrow:"Learn & share",title:"A place to learn together.",intro:"Try something new, meet a neighbor or share what you know. Explore volunteer-led Spanish, arts and crafts, and painting classes.",photo:"photo-classes.png",cards:[
+      {icon:"icon-book.svg",badge:"Join a class",title:"Find a class",text:"See upcoming classes and view the details to learn more and sign up!",link:"Browse classes",href:"/classes/calendar"},
+      {icon:"icon-hand-heart.svg",badge:"Share a skill",title:"Volunteer to teach",text:"Tell us about your interests, experience and any qualifications you would like to share.",link:"Become a volunteer",href:"/classes/volunteer-registration"},
+      {icon:"icon-calendar-plus.svg",badge:"Volunteer tools",title:"Schedule your classes",text:"Registered teaching volunteers can add dates and update their own class schedule.",link:"Manage my calendar",href:"/classes/volunteer-scheduling"}
+    ],calloutTitle:"Curiosity is a good place to start.",callout:"Check each class for the time, location, accessibility details and any cost. Any additional questions? Please reach out to us!"});
   }
 
   function classesCalendar() {
@@ -543,15 +521,11 @@
   /* ------------------------------------------------------- Event Services */
 
   function eventServices() {
-    return U.shell(`
-      ${U.pageHead({ eyebrow: "Event Services", title: "Bring people together", intro: "Book the community hall, add equipment, and coordinate catering. Room is our shorthand for Event Services." })}
-      <div class="grid grid-3 mt-3">
-        <article class="card"><div class="card-icon">${icon("calendar")}</div><h3>Event space</h3><p>The large hall for weddings, community meetings, and funerals. Capacity and fees are confirmed by a coordinator.</p><a class="card-link" href="#/event-services/space">Request the space ${icon("arrowRight")}</a></article>
-        <article class="card"><div class="card-icon warm">${icon("chair")}</div><h3>Equipment rental</h3><p>Tables, chairs, projector, and accessibility equipment for your booking.</p><a class="card-link" href="#/event-services/equipment">Request equipment ${icon("arrowRight")}</a></article>
-        <article class="card"><div class="card-icon">${icon("utensils")}</div><h3>Catering</h3><p>Simple menus and refreshments for meetings, celebrations, and memorials.</p><a class="card-link" href="#/event-services/catering">Request catering ${icon("arrowRight")}</a></article>
-      </div>
-      <div class="callout mt-4"><div class="card-icon">${icon("info")}</div><div><h3>Fee-based service</h3><p>Event Services are fee-based. A sample total is shown at review; the prototype does not charge a card. Submit each request separately if you need more than one service.</p><a class="card-link" href="#/event-services/review">View the sample review ${icon("arrowRight")}</a></div></div>
-    `, "/event-services");
+    return figmaHub({active:"/event-services",eyebrow:"Spaces & shared occasions",title:"Room for your community.",intro:"Bring people together for a wedding, a community meeting or a farewell. Request a space, borrow the essentials or arrange catering.",photo:"photo-room.png",cards:[
+      {icon:"icon-house.svg",badge:"Fee-based",title:"Event space",text:"Plan a wedding, community meeting, funeral or another gathering in our event space.",link:"Request a space",href:"/event-services/space"},
+      {icon:"icon-armchair.svg",badge:"Fee-based",title:"Equipment rental",text:"Tell us which tables, chairs or other equipment your gathering needs.",link:"Request equipment",href:"/event-services/equipment"},
+      {icon:"icon-utensils.svg",badge:"Fee-based",title:"Catering",text:"Share your guest count, meal preferences and dietary needs with the team.",link:"Request catering",href:"/event-services/catering"}
+    ],calloutTitle:"Start with a request. We’ll work through the details.",callout:"Dates and services are subject to review. Some services carry small cost-covering fees; you’ll see a fee summary before any payment.",active:"/event-services"});
   }
 
   function roomRequest(kind) {
@@ -696,22 +670,12 @@
   }
 
   function shuttle() {
-    return U.shell(`
-      ${U.pageHead({ eyebrow: "Around the neighborhood", title: "A little help getting there.", intro: "Request a local ride, explore scheduled shuttle trips or volunteer your time as a driver. Start with the option that works for you." })}
-      <div class="grid grid-4 mt-3">
-        ${badgeCard({ icon: "car", badge: "On demand", title: "Request a ride", text: "Ask for a ride now or choose a date and time. Share where you need to go.", link: "Plan a ride", href: "/shuttle/ride" })}
-        ${badgeCard({ icon: "calendar", warm: true, badge: "Scheduled trips", title: "Scheduled shuttle", text: "See planned trips on the shuttle calendar and check pickup and return details.", link: "View shuttle calendar", href: "/shuttle/trips" })}
-        ${badgeCard({ icon: "users", badge: "Volunteer", title: "Volunteer to drive", text: "Register your interest, share your experience and set the times you can help.", link: "Become a driver", href: "/shuttle/driver-registration" })}
-        ${badgeCard({ icon: "clock", warm: true, badge: "Registered volunteers", title: "Schedule your time", text: "Already registered? Choose the dates and times you\u2019re available to drive.", link: "Schedule my time", href: "/shuttle/driver-availability" })}
-      </div>
-      <div class="callout callout-action mt-4"><div><h3>Tell us what makes travel easier for you.</h3><p>Share mobility and accessibility needs in your request. The team will review availability, arrangements and any applicable cost before confirming a ride.</p></div><a class="btn btn-secondary" href="#/ask">Ask the team</a></div>
-      <div class="section-head"><div><h2>This month's trips</h2><p>Sample schedule for November 2026 (prototype addition; not in the Figma hub).</p></div><a class="btn btn-quiet btn-sm" href="#/shuttle/trips">Full calendar</a></div>
-      <div class="class-list">
-        ${D.trips.slice(0, 3).map(function (t) {
-          return `<div class="class-item"><div><h4>${esc(t.route)}</h4><div class="meta">${esc(t.dateLabel)} · ${esc(t.time)} · ${esc(t.detail)}</div></div><div class="cta"><span class="chip chip-neutral">${t.seats - t.booked} seats</span> <button class="btn btn-secondary btn-sm" type="button" data-action="book-trip" data-trip="${t.id}">Request seat</button></div></div>`;
-        }).join("")}
-      </div>
-    `, "/shuttle");
+    return figmaHub({active:"/shuttle",eyebrow:"Around the neighborhood",title:"A little help getting there.",intro:"Request a local ride, explore scheduled shuttle trips or volunteer your time as a driver. Start with the option that works for you.",photo:"photo-shuttle.png",cards:[
+      {icon:"icon-car-front.svg",badge:"On demand",title:"Request a ride",text:"Ask for a ride now or choose a date and time. Share where you need to go.",link:"Plan a ride",href:"/shuttle/ride"},
+      {icon:"icon-bus.svg",badge:"Scheduled trips",title:"Scheduled shuttle",text:"See planned trips on the shuttle calendar and check pickup and return details.",link:"View shuttle calendar",href:"/shuttle/trips"},
+      {icon:"icon-hand-heart.svg",badge:"Volunteer",title:"Volunteer to drive",text:"Register your interest, share your experience and set the times you can help.",link:"Become a driver",href:"/shuttle/driver-registration"},
+      {icon:"icon-calendar-plus.svg",badge:"Registered volunteers",title:"Schedule your time",text:"Already registered? Choose the dates and times you’re available to drive.",link:"Schedule my time",href:"/shuttle/driver-availability"}
+    ],calloutTitle:"Tell us what makes travel easier for you.",callout:"Share mobility and accessibility needs in your request. The team will review availability, arrangements and any applicable cost before confirming a ride.",calloutLink:"Ask the team"});
   }
 
   function shuttleRide() {
@@ -856,15 +820,11 @@
   /* ---------------------------------------------------------- Help at Home */
 
   function helpAtHome() {
-    return U.shell(`
-      ${U.pageHead({ eyebrow: "Help at Home", title: "A helping hand at home", intro: "Free practical support for older neighbours and people with disabilities. Home Care and Help at Home are the same service." })}
-      <div class="grid grid-3 mt-3">
-        <article class="card"><div class="card-icon">${icon("house")}</div><h3>Request help</h3><p>Light cleaning, laundry, grocery pickup, or a friendly visit.</p><a class="card-link" href="#/help-at-home/request">Request help ${icon("arrowRight")}</a></article>
-        <article class="card"><div class="card-icon warm">${icon("handHeart")}</div><h3>Volunteer to help</h3><p>Offer a few hours a week to support a neighbour.</p><a class="card-link" href="#/help-at-home/volunteer-registration">Apply to help ${icon("arrowRight")}</a></article>
-        <article class="card"><div class="card-icon">${icon("calendar")}</div><h3>Set availability</h3><p>Existing volunteers can update the days they can help.</p><a class="card-link" href="#/help-at-home/volunteer-availability">Update my calendar ${icon("arrowRight")}</a></article>
-      </div>
-      <div class="callout mt-4"><div class="card-icon">${icon("heart")}</div><div><h3>Always free</h3><p>Help at Home is free. Donations and event fees support the service. In this prototype, requests are demonstrations and no visit is scheduled.</p><a class="card-link" href="#/donations">Support the service ${icon("arrowRight")}</a></div></div>
-    `, "/help-at-home");
+    return figmaHub({active:"/help-at-home",eyebrow:"Everyday support · home care",title:"A helping hand at home.",intro:"Free everyday help for older adults and people with disabilities. Ask about cleaning and other practical needs, or volunteer a little of your time.",photo:"photo-help.png",cards:[
+      {icon:"icon-house-heart.svg",badge:"Request support",title:"Request help at home",text:"Ask about cleaning and other practical needs for your household.",link:"Request free help",href:"/help-at-home/request"},
+      {icon:"icon-hand-heart.svg",badge:"Give your time",title:"Volunteer to help",text:"Offer some time to support a neighbor in your community.",link:"Become a volunteer",href:"/help-at-home/volunteer-registration"},
+      {icon:"icon-calendar-check.svg",badge:"Volunteer tools",title:"Set your availability",text:"Registered volunteers can share the days and times they can help.",link:"Update my calendar",href:"/help-at-home/volunteer-availability"}
+    ],calloutTitle:"Support that fits everyday life.",callout:"Help at Home is free for older adults and people with disabilities. The team reviews each request and confirms arrangements before a visit."});
   }
 
   function hahRequest() {
@@ -989,15 +949,10 @@
   /* ------------------------------------------------------------ Donations */
 
   function donations() {
-    return U.shell(`
-      ${U.pageHead({ eyebrow: "Support your community", title: "A thoughtful gift. A local connection.", intro: "Support the work of Best Community Service. Choose to give anonymously or as a registered donor, with a receipt for your records." })}
-      <div class="grid grid-2 mt-3">
-        ${badgeCard({ icon: "heart", warm: true, badge: "No identity required", title: "Give anonymously", text: "Make a donation without supplying your name or email. You\u2019ll see a payment confirmation, not a named donor receipt.", link: "Continue anonymously", href: "/donations/anonymous" })}
-        ${badgeCard({ icon: "receipt", badge: "Receipt included", title: "Give as a registered donor", text: "Sign in or share your donor details. Keep a record of your donation and receive a named receipt.", link: "Continue as a donor", href: "/donations/registered" })}
-      </div>
-      <div class="callout callout-action mt-4"><div><h3>Know what you\u2019re giving to.</h3><p>Best Community Service supports local spaces, learning, transport and everyday help. Some services have small cost-covering fees; others are free. No donation is required to receive free Help at Home support.</p></div><a class="btn btn-secondary" href="#/ask">Ask the team</a></div>
-      <div class="banner banner-info mt-3">${icon("lock")}<div><strong>Demo payments only.</strong> No card is processed. Do not enter real card details.</div></div>
-    `, "/donations");
+    return figmaHub({active:"/donations",eyebrow:"Support your community",title:"A thoughtful gift. A local connection.",intro:"Support the work of Best Community Service. Choose to give anonymously or as a registered donor, with a receipt for your records.",photo:"photo-donations.png",cards:[
+      {icon:"icon-heart-handshake.svg",badge:"No identity required",title:"Give anonymously",text:"Make a donation without supplying your name or email. You’ll see a payment confirmation, not a named donor receipt.",link:"Continue anonymously",href:"/donations/anonymous"},
+      {icon:"icon-receipt-text.svg",badge:"Receipt included",title:"Give as a registered donor",text:"Share your donor details and receive a named receipt for your records.",link:"Continue as a donor",href:"/donations/registered"}
+    ],calloutTitle:"Know what you’re giving to.",callout:"Best Community Service supports local spaces, learning, transport and everyday help. No donation is required to receive free Help at Home support.",calloutLink:"Ask the team"});
   }
 
   function donorToggle(anonymous) {
