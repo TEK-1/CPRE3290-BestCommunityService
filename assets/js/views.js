@@ -34,7 +34,7 @@
     return `<div class="field">
       <span class="label">${label} <span class="req" aria-hidden="true">*</span></span>
       ${U.calendar({ year: cal.year, month: cal.month, key: key, selectable: true, selected: sel })}
-      <div class="hint date-display" id="date-display">${sel.length ? "Selected: " + sel.join(", ") : "Choose a date on the calendar."}</div>
+      <div class="hint date-display" id="date-display">${sel.length ? "Selected: " + U.formatDays(sel) : "Choose a date on the calendar."}</div>
       <input type="hidden" name="date" value="${sel[0] || ""}">
     </div>`;
   }
@@ -45,7 +45,7 @@
     return `<div class="field">
       <span class="label">${label} <span class="req" aria-hidden="true">*</span></span>
       <div data-multi="true">${U.calendar({ year: cal.year, month: cal.month, key: key, selectable: true, selected: sel })}</div>
-      <div class="hint days-display" id="days-display">${sel.length ? "Selected days: " + sel.join(", ") : "Choose one or more days."}</div>
+      <div class="hint days-display" id="days-display">${sel.length ? "Selected days: " + U.formatDays(sel) : "Choose one or more days."}</div>
       <input type="hidden" name="days" value="${sel.length ? sel.join(",") : ""}">
     </div>`;
   }
@@ -841,7 +841,7 @@
     return U.shell(`
       ${U.pageHead({ back: "/shuttle", backLabel: "Shuttle" })}
       ${U.confirmHero({ pending: true, title: "Availability submitted", text: "Your driving availability is pending coordinator review. No real review is happening in this prototype." })}
-      ${U.summaryCard("Availability summary", [["Driver", "Alex Morgan"], ["Days", esc(s.days || "12, 13, 19")], ["Time window", esc((s.from || "9:00 AM") + " – " + (s.to || "2:00 PM"))], ["Status", "Pending review"]])}
+      ${U.summaryCard("Availability summary", [["Driver", "Alex Morgan"], ["Days", esc(U.formatDays(s.days || "2026-11-12,2026-11-13,2026-11-19"))], ["Time window", esc((s.from || "9:00 AM") + " – " + (s.to || "2:00 PM"))], ["Status", "Pending review"]])}
       <div class="form-actions"><a class="btn btn-primary" href="#/shuttle/driver-availability">Edit availability</a><a class="btn btn-quiet" href="#/shuttle">Back to Shuttle</a></div>
     `, "/shuttle");
   }
@@ -965,7 +965,7 @@
     return U.shell(`
       ${U.pageHead({ back: "/volunteer", backLabel: "Volunteer opportunities" })}
       ${U.confirmHero({ pending: true, title: "Availability saved", text: "Your volunteer sign-up and availability are with a coordinator for review. No real review is happening in this prototype." })}
-      ${U.summaryCard("Sign-up summary", [["Reference", "HV-4402"], ["Volunteer", "Sam Rivera"], ["Days", esc(s.days || "12, 14, 19")], ["Time window", esc((s.from || "10:00 AM") + " – " + (s.to || "2:00 PM"))], ["Status", "Pending review"]])}
+      ${U.summaryCard("Sign-up summary", [["Reference", "HV-4402"], ["Volunteer", "Sam Rivera"], ["Days", esc(U.formatDays(s.days || "2026-11-12,2026-11-14,2026-11-19"))], ["Time window", esc((s.from || "10:00 AM") + " – " + (s.to || "2:00 PM"))], ["Status", "Pending review"]])}
       <div class="form-actions"><a class="btn btn-primary" href="#/help-at-home/volunteer-review">View application status</a><a class="btn btn-quiet" href="#/help-at-home/volunteer-availability">Edit availability</a></div>
     `, "/help-at-home");
   }
@@ -1192,7 +1192,7 @@
       ${adminHeader("Volunteers", "Volunteer roster across classes, shuttle, and Help at Home. Approve pending applications in the demo.")}
       <div class="admin-panel"><div class="table-wrap"><table class="data"><thead><tr><th>ID</th><th>Name</th><th>Track</th><th>Role</th><th>Hours</th><th>Status</th><th>Action</th></tr></thead><tbody>
         ${S.admin.volunteers.map(function (v) {
-          return `<tr><td>${esc(v.id)}</td><td><strong>${esc(v.name)}</strong></td><td>${esc(v.track)}</td><td>${esc(v.role)}</td><td>${esc(v.hours)}</td><td>${U.statusChip(v.status)}</td><td>${v.status === "Pending" ? actionButtons("volunteers", v.id, "Active") : '<span class="tiny">Active</span>'}</td></tr>`;
+          return `<tr><td>${esc(v.id)}</td><td><strong>${esc(v.name)}</strong></td><td>${esc(v.track)}</td><td>${esc(v.role)}</td><td>${esc(v.hours)}</td><td>${U.statusChip(v.status)}</td><td>${v.status === "Pending" ? actionButtons("volunteers", v.id, "Active") : '<span class="tiny">No action</span>'}</td></tr>`;
         }).join("")}
       </tbody></table></div></div>
       <div class="banner banner-info">${icon("info")}<div>Approvals update local demo data only. No background check or notification occurs.</div></div>

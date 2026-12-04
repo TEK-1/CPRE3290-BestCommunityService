@@ -249,6 +249,11 @@
     return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
   }
 
+  function formatDays(value) {
+    const list = Array.isArray(value) ? value : String(value || "").split(",").filter(Boolean);
+    return list.map(formatDate).join(", ");
+  }
+
   function monthName(y, m) {
     return new Date(y, m, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
   }
@@ -351,6 +356,7 @@
     summaryCard: summaryCard,
     confirmHero: confirmHero,
     formatDate: formatDate,
+    formatDays: formatDays,
     monthName: monthName,
     pad: pad,
     calendar: calendar,

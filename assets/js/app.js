@@ -170,7 +170,6 @@
   }
 
   function confirmDialog(options) {
-    pendingConfirm = options.onConfirm;
     openModal({
       title: options.title,
       body: "<p>" + options.body + "</p>",
@@ -178,6 +177,7 @@
         '<button class="btn btn-quiet" type="button" data-modal-close>Cancel</button>' +
         '<button class="btn btn-danger" type="button" data-modal-confirm>' + U.esc(options.confirmLabel) + "</button>"
     });
+    pendingConfirm = options.onConfirm;
   }
 
   function showLoginModal() {
@@ -415,9 +415,9 @@
     const hidden = field.querySelector('input[type="hidden"]');
     if (hidden) hidden.value = multi ? selected.join(",") : (selected[0] || "");
     const dateDisplay = field.querySelector(".date-display");
-    if (dateDisplay) dateDisplay.textContent = selected.length ? "Selected: " + selected.join(", ") : "Choose a date on the calendar.";
+    if (dateDisplay) dateDisplay.textContent = selected.length ? "Selected: " + U.formatDays(selected) : "Choose a date on the calendar.";
     const daysDisplay = field.querySelector(".days-display");
-    if (daysDisplay) daysDisplay.textContent = selected.length ? "Selected days: " + selected.join(", ") : "Choose one or more days.";
+    if (daysDisplay) daysDisplay.textContent = selected.length ? "Selected days: " + U.formatDays(selected) : "Choose one or more days.";
   }
 
   /* ----------------------------------------------------------- Delegation */
@@ -608,8 +608,14 @@
     const missingDate = form.querySelector('input[type="hidden"][name="date"]');
     const missingDays = form.querySelector('input[type="hidden"][name="days"]');
     if (missingDate && !missingDate.value && form.querySelector("[data-pick-date]")) {
-      toast("Choose a date on the calendar before continuing.");
-      return;
+      const when = form.querySelector('input[name="when"]:checked');
+      if (when && when.value === "now") {
+        const today = new Date();
+        missingDate.value = today.getFullYear() + "-" + U.pad(today.getMonth() + 1) + "-" + U.pad(today.getDate());
+      } else {
+        toast("Choose a date on the calendar before continuing.");
+        return;
+      }
     }
     if (missingDays && !missingDays.value && form.querySelector("[data-pick-date]")) {
       toast("Choose at least one day on the calendar.");
