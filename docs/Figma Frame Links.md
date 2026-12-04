@@ -84,6 +84,8 @@ https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-
 --
 ## Shuttle Screens TO BE FILLED
 
+## Shuttle Service Hub
+https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-45945&t=jdNxrPaPWOq9woU1-4
 
 --
 ## Help at Home Screens TO BE FILLED
