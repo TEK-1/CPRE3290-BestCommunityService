@@ -1,7 +1,7 @@
 {
   "label": "live",
   "baseUrl": "https://tek-1.github.io/CPRE3290-BestCommunityService/",
-  "testedAt": "2026-12-04T06:29:34.621Z",
+  "testedAt": "2026-12-04T07:22:41.316Z",
   "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "checks": [
     {
@@ -22,7 +22,7 @@
     {
       "name": "Homepage renders title, H1, main landmark and navigation",
       "status": "Pass",
-      "detail": "title=\"Neighbours helping neighbours, every day. · Best Community Service\", h1=\"Neighbours helping neighbours, every day.\", nav=7"
+      "detail": "title=\"Uplifting our community. · Best Community Service\", h1=\"Uplifting our community.\", nav=6"
     },
     {
       "name": "Stylesheet is applied",
@@ -32,7 +32,7 @@
     {
       "name": "JavaScript booted and rendered the app",
       "status": "Pass",
-      "detail": "2282 characters of rendered content"
+      "detail": "1945 characters of rendered content"
     },
     {
       "name": "Header navigation reaches all five service areas",
@@ -42,12 +42,12 @@
     {
       "name": "No broken image requests",
       "status": "Pass",
-      "detail": "0 <img> element(s), 0 broken"
+      "detail": "12 <img> element(s), 0 broken"
     },
     {
       "name": "Design image assets are shipped",
-      "status": "Known gap",
-      "detail": "0 image files — known Step 6 limitation; hero/cards use gradient panels"
+      "status": "Pass",
+      "detail": "img\\icon-armchair.svg, img\\icon-arrow-right.svg, img\\icon-book.svg, img\\icon-bus.svg, img\\icon-calendar-check.svg, img\\icon-calendar-plus.svg, img\\icon-car-front.svg, img\\icon-check-confirm.svg, img\\icon-check.svg, img\\icon-chevron-left.svg, img\\icon-chevron-right.svg, img\\icon-circle-help.svg, img\\icon-eye.svg, img\\icon-hand-heart.svg, img\\icon-heart-handshake.svg, img\\icon-house-heart.svg, img\\icon-house.svg, img\\icon-info-alt.svg, img\\icon-info.svg, img\\icon-receipt-text.svg, img\\icon-utensils.svg, img\\logo-alt.svg, img\\logo.svg, img\\photo-classes.png, img\\photo-donations.png, img\\photo-help.png, img\\photo-neighbors.png, img\\photo-room.png, img\\photo-service.png, img\\photo-shuttle.png, img\\sunlight.svg"
     },
     {
       "name": "Inner pages survive cold load and hard refresh",
@@ -111,9 +111,9 @@
     }
   ],
   "totals": {
-    "pass": 20,
+    "pass": 21,
     "fail": 0,
-    "knownGap": 1,
+    "knownGap": 0,
     "notRun": 0,
     "total": 21
   },
@@ -136,7 +136,7 @@
       "mime": "application/javascript"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
       "status": 200,
       "mime": "application/javascript"
     },
@@ -146,9 +146,144 @@
       "mime": "application/javascript"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
       "status": 200,
       "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-house.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-book.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-heart-handshake.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-bus.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-neighbors.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/sunlight.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-house-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-service.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-utensils.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-armchair.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-room.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-hand-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-calendar-plus.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-classes.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-car-front.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-shuttle.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-calendar-check.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-help.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-receipt-text.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-donations.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
     },
     {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
@@ -181,124 +316,69 @@
       "mime": "application/javascript"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
       "status": 200,
-      "mime": "text/css"
+      "mime": "image/svg+xml"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/sunlight.svg",
       "status": 200,
-      "mime": "application/javascript"
+      "mime": "image/svg+xml"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-neighbors.png",
       "status": 200,
-      "mime": "application/javascript"
+      "mime": "image/png"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-house.svg",
       "status": 200,
-      "mime": "application/javascript"
+      "mime": "image/svg+xml"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-book.svg",
       "status": 200,
-      "mime": "application/javascript"
+      "mime": "image/svg+xml"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-bus.svg",
       "status": 200,
-      "mime": "application/javascript"
+      "mime": "image/svg+xml"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-house-heart.svg",
       "status": 200,
-      "mime": "text/css"
+      "mime": "image/svg+xml"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-heart-handshake.svg",
       "status": 200,
-      "mime": "application/javascript"
+      "mime": "image/svg+xml"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-service.png",
       "status": 200,
-      "mime": "application/javascript"
+      "mime": "image/png"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
       "status": 200,
-      "mime": "application/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
       "status": 200,
-      "mime": "application/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
       "status": 200,
-      "mime": "application/javascript"
+      "mime": "font/ttf"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
       "status": 200,
-      "mime": "text/css"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
-      "status": 200,
-      "mime": "text/css"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
-      "status": 200,
-      "mime": "application/javascript"
+      "mime": "font/ttf"
     },
     {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
@@ -331,14 +411,39 @@
       "mime": "application/javascript"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
       "status": 200,
-      "mime": "text/css"
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
     },
     {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
       "status": 200,
       "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
     },
     {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
@@ -351,126 +456,6 @@
       "mime": "application/javascript"
     },
     {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
-      "status": 200,
-      "mime": "text/css"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
-      "status": 200,
-      "mime": "text/css"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
-      "status": 200,
-      "mime": "text/css"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
-      "status": 200,
-      "mime": "text/css"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
-      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
-      "status": 200,
-      "mime": "application/javascript"
-    },
-    {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
       "status": 200,
       "mime": "application/javascript"
@@ -479,6 +464,31 @@
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
       "status": 200,
       "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
     },
     {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
@@ -511,6 +521,86 @@
       "mime": "application/javascript"
     },
     {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
       "status": 200,
       "mime": "text/css"
@@ -541,14 +631,144 @@
       "mime": "application/javascript"
     },
     {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
       "status": 200,
       "mime": "text/css"
     },
     {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
       "status": 200,
       "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
     },
     {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
@@ -561,6 +781,11 @@
       "mime": "application/javascript"
     },
     {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
       "status": 200,
       "mime": "application/javascript"
@@ -569,6 +794,376 @@
       "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
       "status": 200,
       "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-house-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-help.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-hand-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-calendar-check.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-calendar-check.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-house-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-help.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-hand-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/state.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/ui.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-regular.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/app.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/js/views.js",
+      "status": 200,
+      "mime": "application/javascript"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/logo.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/sunlight.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-neighbors.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-house.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-book.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-bus.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-house-heart.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/icon-heart-handshake.svg",
+      "status": 200,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/img/photo-service.png",
+      "status": 200,
+      "mime": "image/png"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lora-semibold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
+    },
+    {
+      "url": "https://tek-1.github.io/CPRE3290-BestCommunityService/assets/fonts/lato-bold.ttf",
+      "status": 200,
+      "mime": "font/ttf"
     }
   ],
   "screenshots": [

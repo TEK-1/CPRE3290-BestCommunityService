@@ -187,7 +187,7 @@ Rollback does not affect the repository history or the local working copy. Only 
 
 **<https://tek-1.github.io/CPRE3290-BestCommunityService/>**
 
-Verified on 4 Dec 2026 after workflow run `47278138807` (attempt 2) succeeded:
+Verified on 4 Dec 2026 after workflow run `47288584327` succeeded for commit `5899b4a`:
 
 - Homepage: HTTP 200, correct title, H1, main landmark, CSS, JavaScript.
 - Five service-area navigation links: pass.
@@ -196,9 +196,9 @@ Verified on 4 Dec 2026 after workflow run `47278138807` (attempt 2) succeeded:
 - Anonymous donation: $50 confirmation; no full card number or CVC in storage.
 - 375 px: no horizontal overflow.
 - Internal docs: `docs/qa/Step6-Test-Report.md`, `docs/deploy/Step8-Deploy-Report.md`, `README.md`, `.github/workflows/deploy-pages.yml`, and `docs/screenshots/step6/app-home.png` all return **404** on the live site.
-- All seven published files match the local site content after CRLF/LF normalization (SHA-256).
+- Original Figma photos, SVGs, and bundled Lora/Lato font files load on the live site; all **42/42** published files match local content after normalizing text line endings.
 
-Live smoke result: **20 pass, 0 fail, 1 known gap** (no image assets), 0 not run. See [Step 8 report](../deploy/Step8-Deploy-Report.md) and [live smoke JSON](../qa/step8-live-smoke.json).
+Live smoke result: **21 pass, 0 fail, 0 known gaps, 0 not run**. Updated local comparison screenshots include [home](../screenshots/step8/local-home.png), [Event Services](../screenshots/step8/local-event-hub.png), [Classes](../screenshots/step8/local-classes-hub.png), [Shuttle](../screenshots/step8/local-shuttle-hub.png), [Help at Home](../screenshots/step8/local-help-hub.png), and [Donations](../screenshots/step8/local-donations-hub.png). See [Step 8 report](../deploy/Step8-Deploy-Report.md) and [live smoke JSON](../qa/step8-live-smoke.json).
 
 ## 7. Testing evidence
 
@@ -211,12 +211,12 @@ Live smoke result: **20 pass, 0 fail, 1 known gap** (no image assets), 0 not run
 | Step 8 — local source smoke | Dec 4, 2026 | **19 pass, 0 fail, 1 known gap, 1 not run** (public-only check skipped locally) | [local JSON](../qa/step8-local-smoke.json) |
 | Step 8 — public artifact smoke | Dec 4, 2026 | **20 pass, 0 fail, 1 known gap** | [artifact JSON](../qa/step8-artifact-smoke.json) |
 | Step 8 — live smoke | Dec 4, 2026 | **20 pass, 0 fail, 1 known gap** | [live JSON](../qa/step8-live-smoke.json) |
-| Step 8 — live file hashes | Dec 4, 2026 | All **7/7** published files match | [hash JSON](../qa/step8-live-file-hashes.json) |
+| Step 8 — live file hashes | Dec 4, 2026 | All **42/42** published files match | [hash JSON](../qa/step8-live-file-hashes.json) |
 
-The two Step 6 failures are product/design gaps, not deployment regressions:
+The two Step 6 failures are the pre-remediation baseline, not current deployment gaps:
 
-- Lora and Lato are declared in CSS but no font files or imports are shipped. Visitors see Georgia / Segoe UI fallbacks.
-- The build contains no image assets. Hero and card photography is represented by gradient panels.
+- The Figma remediation now ships Lora/Lato weights locally and original Figma photographs and vector assets.
+- Remaining screen-by-screen visual sign-off still needs to cover all form, confirmation, and admin screens.
 
 The Step 6 re-run also confirmed 51/51 routes render, 0 console/network errors, 0 broken image requests, and no horizontal overflow at 375 px. Screenshots: [local](../screenshots/step8/local-home.png), [public artifact](../screenshots/step8/artifact-home.png), [live](../screenshots/step8/live-home.png).
 
@@ -230,9 +230,9 @@ The Step 6 re-run also confirmed 51/51 routes render, 0 console/network errors, 
 
 ## 8. Mocked functionality
 
-### Figma fidelity update (4 Dec 2026)
+### Figma fidelity update (4 Dec 2026) — deployed
 
-The public site shell, home page, and five service hubs were revised against the supplied Figma frames. The site now bundles the specified Lora/Lato weights and original Figma photo/icon assets; the Figma browser chrome, navigation, footer, palette, typography, spacing, and card treatments are implemented in the website. Router and demo flows were retained. Local verification: Step 7 **9/9 pass**, Step 8 **20 pass / 0 fail / 0 known gaps / 1 public-only check not run**, and JavaScript syntax checks pass. Updated captures are in `docs/screenshots/step8/local-*.png`. This source change still requires a successful Pages deployment and live check.
+The public site shell, home page, and five service hubs were revised against the supplied Figma frames. The site now bundles the specified Lora/Lato weights and original Figma photo/icon assets; the Figma browser chrome, navigation, footer, palette, typography, spacing, and card treatments are implemented in the website. Router and demo flows were retained. Commit `5899b4a` is deployed to GitHub Pages; workflow run `47288584327` succeeded. Step 7 **9/9 pass**, local Step 8 **20 pass / 0 fail / 0 known gaps / 1 public-only check not run**, and live Step 8 **21/21 pass**. Updated local captures are in `docs/screenshots/step8/local-*.png`; live captures are in the same directory with `live-` names.
 
 | Behaviour | What actually happens |
 |---|---|
@@ -249,14 +249,13 @@ The public site shell, home page, and five service hubs were revised against the
 
 ## 9. Known bugs and limitations
 
-- **Live deployment not yet verified for the Figma-fidelity update.** The prior live deployment predates the current code and does not include its fonts or photography until the new Pages workflow completes.
+- **Live deployment verified for the Figma-fidelity update.** Fonts and Figma assets load; all live smoke checks pass.
 - **The original-screen comparison is not yet pixel-diff sign-off for every form/confirmation and admin screen.** Shared chrome and the public hubs have been aligned; review remaining individual screens against their frame captures before claiming complete pixel parity.
 - **Class and volunteer-class registrations do not appear in the Admin portal.** Shuttle, Help at Home, Event Services, and Donations do.
 - **Admin Reports CSV totals have not been verified against a manual count.**
 - **Authentication is a stub.** Sign-in returns home; there is no dashboard, sign-out, password reset, or protected route.
 - **No loading, empty, or server-error states.** Only field-level validation is implemented; there are no 404/500 or payment-failure screens.
 - **Responsive mobile design has no matching Figma reference frame.** Responsive behavior is preserved but needs human review at device widths.
-- **No mobile Figma design exists.** Responsive CSS was added, but there is no 375 px design to compare against.
 - **Chrome-only verification.** No screen-reader, contrast, or cross-browser certification.
 - **No build step, linter, or automated test suite.** Checks are scripts run manually against Chrome.
 - **State is browser-local.** There is no cross-device or server persistence; clearing storage loses demo records.
@@ -266,15 +265,14 @@ The public site shell, home page, and five service hubs were revised against the
 
 ## 10. Outstanding work
 
-1. Deploy this Figma-fidelity update and verify the live site and asset/font requests.
-2. Finish human visual review of all remaining form, confirmation, and admin screens against their Figma frames.
-3. Wire class and volunteer-class registrations into the mock Admin portal.
-4. Verify Admin → Reports CSV totals against a manual count.
-5. Add automated CI checks (syntax, smoke, accessibility) if the prototype continues.
-6. Test in Firefox, Safari, Edge, and with a screen reader; run a contrast audit.
-7. Replace the mock auth, payments, notifications, and storage with real services before any production use.
-8. Decide whether the internal `docs/` should remain in a public repository or move to a private location.
-9. Add a small favicon and a production 404 page if the site is kept beyond the course.
+1. Finish human visual review of all remaining form, confirmation, and admin screens against their Figma frames.
+2. Wire class and volunteer-class registrations into the mock Admin portal.
+3. Verify Admin → Reports CSV totals against a manual count.
+4. Add automated CI checks (syntax, smoke, accessibility) if the prototype continues.
+5. Test in Firefox, Safari, Edge, and with a screen reader; run a contrast audit.
+6. Replace the mock auth, payments, notifications, and storage with real services before any production use.
+7. Decide whether the internal `docs/` should remain in a public repository or move to a private location.
+8. Add a small favicon and a production 404 page if the site is kept beyond the course.
 
 ## 11. Repository and hosting ownership
 

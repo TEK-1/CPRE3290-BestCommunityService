@@ -1,63 +1,344 @@
-﻿{
-    "verifiedAt":  "2026-12-04T06:31:18.7630397Z",
-    "liveBase":  "https://tek-1.github.io/CPRE3290-BestCommunityService/",
-    "note":  "SHA-256 computed after normalizing CRLF to LF; live bytes are LF, local working tree is CRLF.",
-    "files":  [
-                  {
-                      "file":  "index.html",
-                      "localBytes":  820,
-                      "liveBytes":  800,
-                      "sha256Normalized":  "a1fd20069e5fa86b5529043af897905bf97340d0cb3659ababe9ca110d4af050",
-                      "liveSha256Normalized":  "a1fd20069e5fa86b5529043af897905bf97340d0cb3659ababe9ca110d4af050",
-                      "match":  true
-                  },
-                  {
-                      "file":  "assets/css/styles.css",
-                      "localBytes":  27114,
-                      "liveBytes":  26491,
-                      "sha256Normalized":  "a0d3536a99acfe34779831271d1acaac5799c126206e4db0d0dd0bee13f004c2",
-                      "liveSha256Normalized":  "a0d3536a99acfe34779831271d1acaac5799c126206e4db0d0dd0bee13f004c2",
-                      "match":  true
-                  },
-                  {
-                      "file":  "assets/js/mock-data.js",
-                      "localBytes":  10873,
-                      "liveBytes":  10707,
-                      "sha256Normalized":  "9fbbb3f8b7af720c1fd48341b86787deef8be9c9f3a8293b7552e43c57a63017",
-                      "liveSha256Normalized":  "9fbbb3f8b7af720c1fd48341b86787deef8be9c9f3a8293b7552e43c57a63017",
-                      "match":  true
-                  },
-                  {
-                      "file":  "assets/js/state.js",
-                      "localBytes":  2131,
-                      "liveBytes":  2054,
-                      "sha256Normalized":  "7940b4024932e1b27707587d6bdc55b1af8db069985b311daa182aff9cc7e411",
-                      "liveSha256Normalized":  "7940b4024932e1b27707587d6bdc55b1af8db069985b311daa182aff9cc7e411",
-                      "match":  true
-                  },
-                  {
-                      "file":  "assets/js/ui.js",
-                      "localBytes":  20520,
-                      "liveBytes":  20158,
-                      "sha256Normalized":  "6b3ae0aefc4211591c730a5044ba81cfe813a9f8ec7f7d528cc3d575f3dd47a1",
-                      "liveSha256Normalized":  "6b3ae0aefc4211591c730a5044ba81cfe813a9f8ec7f7d528cc3d575f3dd47a1",
-                      "match":  true
-                  },
-                  {
-                      "file":  "assets/js/views.js",
-                      "localBytes":  100226,
-                      "liveBytes":  98884,
-                      "sha256Normalized":  "42be80fc3ea920d711158a2b5ee34841e41ee4a79b753cb6129670097e027242",
-                      "liveSha256Normalized":  "42be80fc3ea920d711158a2b5ee34841e41ee4a79b753cb6129670097e027242",
-                      "match":  true
-                  },
-                  {
-                      "file":  "assets/js/app.js",
-                      "localBytes":  31770,
-                      "liveBytes":  30955,
-                      "sha256Normalized":  "6c638ff91db1bd6645ffef030f36fbba9792c281a6e9f84f25fdf6858c2fd2a9",
-                      "liveSha256Normalized":  "6c638ff91db1bd6645ffef030f36fbba9792c281a6e9f84f25fdf6858c2fd2a9",
-                      "match":  true
-                  }
-              ]
+{
+  "baseUrl": "https://tek-1.github.io/CPRE3290-BestCommunityService/",
+  "verifiedAt": "2026-12-04T07:24:34.389Z",
+  "files": [
+    {
+      "file": "index.html",
+      "localBytes": 1015,
+      "liveBytes": 996,
+      "localSha256": "d13dee3262605812c7151b455be666e6e77e7b9d8191a1b60baff3e4ccb1ad13",
+      "liveSha256": "d13dee3262605812c7151b455be666e6e77e7b9d8191a1b60baff3e4ccb1ad13",
+      "match": true
+    },
+    {
+      "file": "assets/css/styles.css",
+      "localBytes": 37224,
+      "liveBytes": 36606,
+      "localSha256": "cac73bd1ace5cad75ea6a6d870326d3a0cae89d03e8f2f06ae390f23f3d66d35",
+      "liveSha256": "cac73bd1ace5cad75ea6a6d870326d3a0cae89d03e8f2f06ae390f23f3d66d35",
+      "match": true
+    },
+    {
+      "file": "assets/fonts/lato-bold.ttf",
+      "localBytes": 70576,
+      "liveBytes": 70576,
+      "localSha256": "02e8f4be57ddc47cb7882c41b60216b6085b1ceaf717514be2b88fa15396238d",
+      "liveSha256": "02e8f4be57ddc47cb7882c41b60216b6085b1ceaf717514be2b88fa15396238d",
+      "match": true
+    },
+    {
+      "file": "assets/fonts/lato-regular.ttf",
+      "localBytes": 72312,
+      "liveBytes": 72312,
+      "localSha256": "f43f1c7780d69792278f04b136c934a0298fc66f2e974bac13dd2e53adc52bde",
+      "liveSha256": "f43f1c7780d69792278f04b136c934a0298fc66f2e974bac13dd2e53adc52bde",
+      "match": true
+    },
+    {
+      "file": "assets/fonts/lora-regular.ttf",
+      "localBytes": 132188,
+      "liveBytes": 132188,
+      "localSha256": "1d37d1e34c77be80f0119754ad78df9aad30d5b1c78132a4cbdac0fe567f5d4f",
+      "liveSha256": "1d37d1e34c77be80f0119754ad78df9aad30d5b1c78132a4cbdac0fe567f5d4f",
+      "match": true
+    },
+    {
+      "file": "assets/fonts/lora-semibold.ttf",
+      "localBytes": 132672,
+      "liveBytes": 132672,
+      "localSha256": "36120862013ba0d8059ee03b3f6155d6420cabbf0743ccf5542f22ef918c20a2",
+      "liveSha256": "36120862013ba0d8059ee03b3f6155d6420cabbf0743ccf5542f22ef918c20a2",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-armchair.svg",
+      "localBytes": 1399,
+      "liveBytes": 1399,
+      "localSha256": "a034212377b7fb50c07fe4a9172ccc87390f6f16a78138be1053cf15efff6800",
+      "liveSha256": "a034212377b7fb50c07fe4a9172ccc87390f6f16a78138be1053cf15efff6800",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-arrow-right.svg",
+      "localBytes": 327,
+      "liveBytes": 327,
+      "localSha256": "36cc7c4e95abff89d514c1a4097a66929b50f49f2d9caea7fbdf47081dde9068",
+      "liveSha256": "36cc7c4e95abff89d514c1a4097a66929b50f49f2d9caea7fbdf47081dde9068",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-book.svg",
+      "localBytes": 1035,
+      "liveBytes": 1035,
+      "localSha256": "6b72a035dfe1e921c7848f74f021e067cee2c2de50d6225f790ef143b5a6238c",
+      "liveSha256": "6b72a035dfe1e921c7848f74f021e067cee2c2de50d6225f790ef143b5a6238c",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-bus.svg",
+      "localBytes": 771,
+      "liveBytes": 771,
+      "localSha256": "e5b7472190329b0ed30fd6625e643b6593af6c8509ad0be95ad4e1dfcce69cf8",
+      "liveSha256": "e5b7472190329b0ed30fd6625e643b6593af6c8509ad0be95ad4e1dfcce69cf8",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-calendar-check.svg",
+      "localBytes": 610,
+      "liveBytes": 610,
+      "localSha256": "fd550eda3383a9b34f58508567ed21610365959973905074ddee103da46d6917",
+      "liveSha256": "fd550eda3383a9b34f58508567ed21610365959973905074ddee103da46d6917",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-calendar-plus.svg",
+      "localBytes": 720,
+      "liveBytes": 720,
+      "localSha256": "ca1657662bc99a8314f43fae20a68bb402111bc39a12f6f25580362fb47bcd72",
+      "liveSha256": "ca1657662bc99a8314f43fae20a68bb402111bc39a12f6f25580362fb47bcd72",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-car-front.svg",
+      "localBytes": 941,
+      "liveBytes": 941,
+      "localSha256": "78f6cd7699fd376b73bc8577e1d3429de2b90026a14d464536bd508c775abe9b",
+      "liveSha256": "78f6cd7699fd376b73bc8577e1d3429de2b90026a14d464536bd508c775abe9b",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-check-confirm.svg",
+      "localBytes": 318,
+      "liveBytes": 318,
+      "localSha256": "c2ad590eb8f16ee93efc61df3b402b79aa6cf480e09dbb570091e4bf6b14c8fc",
+      "liveSha256": "c2ad590eb8f16ee93efc61df3b402b79aa6cf480e09dbb570091e4bf6b14c8fc",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-check.svg",
+      "localBytes": 320,
+      "liveBytes": 320,
+      "localSha256": "77ced10abfc3eb95d3633579ce90915d596181dd8547c415a43e9560bc129068",
+      "liveSha256": "77ced10abfc3eb95d3633579ce90915d596181dd8547c415a43e9560bc129068",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-chevron-left.svg",
+      "localBytes": 306,
+      "liveBytes": 306,
+      "localSha256": "e2f0fc08c5da4e24e8db6ce94dde8972e2fb3832b950f712b0b5e42ee3f5a1ba",
+      "liveSha256": "e2f0fc08c5da4e24e8db6ce94dde8972e2fb3832b950f712b0b5e42ee3f5a1ba",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-chevron-right.svg",
+      "localBytes": 306,
+      "liveBytes": 306,
+      "localSha256": "36ad4a97f571f79d4f80f9cfe18beb5e9bc6ff7cc481ed7ea0779afad4fcc08b",
+      "liveSha256": "36ad4a97f571f79d4f80f9cfe18beb5e9bc6ff7cc481ed7ea0779afad4fcc08b",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-circle-help.svg",
+      "localBytes": 733,
+      "liveBytes": 733,
+      "localSha256": "6e085d65f77feec947a7619d600bbfe2054cb55105a6d47c0bdb7bc71c1b29fc",
+      "liveSha256": "6e085d65f77feec947a7619d600bbfe2054cb55105a6d47c0bdb7bc71c1b29fc",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-eye.svg",
+      "localBytes": 969,
+      "liveBytes": 969,
+      "localSha256": "d8843f20fa90a56dba315b274ea10ee0194a0e1f99cc9c852243df38e8ff32e4",
+      "liveSha256": "d8843f20fa90a56dba315b274ea10ee0194a0e1f99cc9c852243df38e8ff32e4",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-hand-heart.svg",
+      "localBytes": 1635,
+      "liveBytes": 1635,
+      "localSha256": "ebe6ed340ce1f1ea60c7fab43c63dcc6198c3be1e2885fd742ed35bb35e713fa",
+      "liveSha256": "ebe6ed340ce1f1ea60c7fab43c63dcc6198c3be1e2885fd742ed35bb35e713fa",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-heart-handshake.svg",
+      "localBytes": 2619,
+      "liveBytes": 2619,
+      "localSha256": "80dd4b453e369be975771f97ed2212a02c9a4f3dfc7421ec03c5b7a862e925d5",
+      "liveSha256": "80dd4b453e369be975771f97ed2212a02c9a4f3dfc7421ec03c5b7a862e925d5",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-house-heart.svg",
+      "localBytes": 1800,
+      "liveBytes": 1800,
+      "localSha256": "68189d2c0c265a67fe455f38bcd13d523c066d31b45d21082ecc93878a031575",
+      "liveSha256": "68189d2c0c265a67fe455f38bcd13d523c066d31b45d21082ecc93878a031575",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-house.svg",
+      "localBytes": 1017,
+      "liveBytes": 1017,
+      "localSha256": "0e8fe93904c2c20907eb778dc5063df4d51ae4f232105c5163dd4ae533914c1b",
+      "liveSha256": "0e8fe93904c2c20907eb778dc5063df4d51ae4f232105c5163dd4ae533914c1b",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-info-alt.svg",
+      "localBytes": 600,
+      "liveBytes": 600,
+      "localSha256": "df2c642a8567473efbf62f9bd519ac47af792cffbdb3250888a0e07aa06be5d5",
+      "liveSha256": "df2c642a8567473efbf62f9bd519ac47af792cffbdb3250888a0e07aa06be5d5",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-info.svg",
+      "localBytes": 609,
+      "liveBytes": 609,
+      "localSha256": "cc49c6b52ce4228d8c0ef1cf6f63a5f36cabc904476beac0aa67115280c6856d",
+      "liveSha256": "cc49c6b52ce4228d8c0ef1cf6f63a5f36cabc904476beac0aa67115280c6856d",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-receipt-text.svg",
+      "localBytes": 2077,
+      "liveBytes": 2077,
+      "localSha256": "9e45f5bc76b4e36837825aa77ac443be40f84b8b9ca194951456e4a5ff1a086b",
+      "liveSha256": "9e45f5bc76b4e36837825aa77ac443be40f84b8b9ca194951456e4a5ff1a086b",
+      "match": true
+    },
+    {
+      "file": "assets/img/icon-utensils.svg",
+      "localBytes": 711,
+      "liveBytes": 711,
+      "localSha256": "17945c176a56dade2399cfcdc8844b01407690d918c64ecccce6afc170629983",
+      "liveSha256": "17945c176a56dade2399cfcdc8844b01407690d918c64ecccce6afc170629983",
+      "match": true
+    },
+    {
+      "file": "assets/img/logo-alt.svg",
+      "localBytes": 25034,
+      "liveBytes": 25034,
+      "localSha256": "d6771e3a8515679cabc51f257496ba95011f6cd305b801d5151727a08497c99f",
+      "liveSha256": "d6771e3a8515679cabc51f257496ba95011f6cd305b801d5151727a08497c99f",
+      "match": true
+    },
+    {
+      "file": "assets/img/logo.svg",
+      "localBytes": 25364,
+      "liveBytes": 25364,
+      "localSha256": "74ba7b73e86a0d8bc99d11b8f5d3b65343b79aa6ea0e54049f70e11818e7e5cd",
+      "liveSha256": "74ba7b73e86a0d8bc99d11b8f5d3b65343b79aa6ea0e54049f70e11818e7e5cd",
+      "match": true
+    },
+    {
+      "file": "assets/img/photo-classes.png",
+      "localBytes": 185652,
+      "liveBytes": 185652,
+      "localSha256": "3f294db52fe8994efdbe07cb66a4f34d15e6bffb57b7a806769c46e039ec4fe3",
+      "liveSha256": "3f294db52fe8994efdbe07cb66a4f34d15e6bffb57b7a806769c46e039ec4fe3",
+      "match": true
+    },
+    {
+      "file": "assets/img/photo-donations.png",
+      "localBytes": 154668,
+      "liveBytes": 154668,
+      "localSha256": "cdab56ad316f26f8af8486e075209eedfee7f33a6453c98a9b414bc1abcdc960",
+      "liveSha256": "cdab56ad316f26f8af8486e075209eedfee7f33a6453c98a9b414bc1abcdc960",
+      "match": true
+    },
+    {
+      "file": "assets/img/photo-help.png",
+      "localBytes": 212391,
+      "liveBytes": 212391,
+      "localSha256": "0d166bd9d347ed3a4ccbf5f0fd432676d0a524076ccc232158935cfe68d8e32d",
+      "liveSha256": "0d166bd9d347ed3a4ccbf5f0fd432676d0a524076ccc232158935cfe68d8e32d",
+      "match": true
+    },
+    {
+      "file": "assets/img/photo-neighbors.png",
+      "localBytes": 185652,
+      "liveBytes": 185652,
+      "localSha256": "3f294db52fe8994efdbe07cb66a4f34d15e6bffb57b7a806769c46e039ec4fe3",
+      "liveSha256": "3f294db52fe8994efdbe07cb66a4f34d15e6bffb57b7a806769c46e039ec4fe3",
+      "match": true
+    },
+    {
+      "file": "assets/img/photo-room.png",
+      "localBytes": 219079,
+      "liveBytes": 219079,
+      "localSha256": "5761fe0ef45d5a2538f079802f4e7b19ee15944fa625a202264ed88c447a82d2",
+      "liveSha256": "5761fe0ef45d5a2538f079802f4e7b19ee15944fa625a202264ed88c447a82d2",
+      "match": true
+    },
+    {
+      "file": "assets/img/photo-service.png",
+      "localBytes": 219079,
+      "liveBytes": 219079,
+      "localSha256": "5761fe0ef45d5a2538f079802f4e7b19ee15944fa625a202264ed88c447a82d2",
+      "liveSha256": "5761fe0ef45d5a2538f079802f4e7b19ee15944fa625a202264ed88c447a82d2",
+      "match": true
+    },
+    {
+      "file": "assets/img/photo-shuttle.png",
+      "localBytes": 230220,
+      "liveBytes": 230220,
+      "localSha256": "b9639ec077dfa5490da8d183e2b50bbe8bd4de9e7544f4f5d3c2e1dd1afc7597",
+      "liveSha256": "b9639ec077dfa5490da8d183e2b50bbe8bd4de9e7544f4f5d3c2e1dd1afc7597",
+      "match": true
+    },
+    {
+      "file": "assets/img/sunlight.svg",
+      "localBytes": 991,
+      "liveBytes": 991,
+      "localSha256": "4c6790d4b16ff90e21f720c009e08d7223d5290a10ed17a48cff92fb01ec362f",
+      "liveSha256": "4c6790d4b16ff90e21f720c009e08d7223d5290a10ed17a48cff92fb01ec362f",
+      "match": true
+    },
+    {
+      "file": "assets/js/app.js",
+      "localBytes": 31770,
+      "liveBytes": 30955,
+      "localSha256": "6c638ff91db1bd6645ffef030f36fbba9792c281a6e9f84f25fdf6858c2fd2a9",
+      "liveSha256": "6c638ff91db1bd6645ffef030f36fbba9792c281a6e9f84f25fdf6858c2fd2a9",
+      "match": true
+    },
+    {
+      "file": "assets/js/mock-data.js",
+      "localBytes": 10873,
+      "liveBytes": 10707,
+      "localSha256": "9fbbb3f8b7af720c1fd48341b86787deef8be9c9f3a8293b7552e43c57a63017",
+      "liveSha256": "9fbbb3f8b7af720c1fd48341b86787deef8be9c9f3a8293b7552e43c57a63017",
+      "match": true
+    },
+    {
+      "file": "assets/js/state.js",
+      "localBytes": 2131,
+      "liveBytes": 2054,
+      "localSha256": "7940b4024932e1b27707587d6bdc55b1af8db069985b311daa182aff9cc7e411",
+      "liveSha256": "7940b4024932e1b27707587d6bdc55b1af8db069985b311daa182aff9cc7e411",
+      "match": true
+    },
+    {
+      "file": "assets/js/ui.js",
+      "localBytes": 19499,
+      "liveBytes": 19156,
+      "localSha256": "8890c280eb1a9962dca6ba59d4e6af98ced82d83174814449633933c4fa1f244",
+      "liveSha256": "8890c280eb1a9962dca6ba59d4e6af98ced82d83174814449633933c4fa1f244",
+      "match": true
+    },
+    {
+      "file": "assets/js/views.js",
+      "localBytes": 97639,
+      "liveBytes": 96422,
+      "localSha256": "f01238c7c6d929c393c27fdca6c741b62efca168dab5d6bb80d19b53f388f131",
+      "liveSha256": "f01238c7c6d929c393c27fdca6c741b62efca168dab5d6bb80d19b53f388f131",
+      "match": true
+    }
+  ],
+  "matched": 42,
+  "total": 42
 }

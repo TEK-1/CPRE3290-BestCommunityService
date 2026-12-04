@@ -12,16 +12,16 @@ Local verification after the changes:
 - Updated local screenshots: [`local-home.png`](../screenshots/step8/local-home.png), [`local-classes-calendar-after-reload.png`](../screenshots/step8/local-classes-calendar-after-reload.png), and [`local-shuttle-confirmation.png`](../screenshots/step8/local-shuttle-confirmation.png).
 - Updated hub comparisons: [`local-event-hub.png`](../screenshots/step8/local-event-hub.png), [`local-classes-hub.png`](../screenshots/step8/local-classes-hub.png), [`local-shuttle-hub.png`](../screenshots/step8/local-shuttle-hub.png), [`local-help-hub.png`](../screenshots/step8/local-help-hub.png), and [`local-donations-hub.png`](../screenshots/step8/local-donations-hub.png).
 
-The revised site has not yet been deployed/verified live. Do not treat the earlier deployment evidence below as verification of these new files; replace this addendum with the actual workflow run and live smoke results after deployment.
+Deployment and live verification are complete for commit `5899b4a3eed9ceb788e7f088e35729d37b10fb33`. Workflow run [47288584327](https://github.com/TEK-1/CPRE3290-BestCommunityService/actions/runs/47288584327) completed successfully. The live smoke test passed **21/21 checks**, including all image/font requests, service navigation, key demo journeys, 375 px overflow, and confirmation that internal docs remain unpublished. Evidence: [`step8-live-smoke.json`](../qa/step8-live-smoke.json) and updated [`live-home.png`](../screenshots/step8/live-home.png).
 
 **Status:** **Deployed and verified**
-**Date:** Fri, Dec 4, 2026 · 00:01–00:29 CST (06:01–06:29 UTC)
+**Date:** Fri, Dec 4, 2026 · Figma fidelity deploy (07:22 UTC)
 **Deployment URL:** <https://tek-1.github.io/CPRE3290-BestCommunityService/>
-**Commit SHA:** `7809fbb2d3c13e236e15e845efce8d595f90f54e` (short `7809fbb`)
+**Commit SHA:** `5899b4a3eed9ceb788e7f088e35729d37b10fb33` (short `5899b4a`)
 **Hosting platform:** GitHub Pages, source **GitHub Actions**, HTTPS enforced
 **Repository:** <https://github.com/TEK-1/CPRE3290-BestCommunityService>
 **Workflow:** `.github/workflows/deploy-pages.yml` — **Deploy public site to GitHub Pages**
-**Workflow run:** [47278138807](https://github.com/TEK-1/CPRE3290-BestCommunityService/actions/runs/47278138807), attempt 2, conclusion **success**
+**Workflow run:** [47288584327](https://github.com/TEK-1/CPRE3290-BestCommunityService/actions/runs/47288584327), conclusion **success**
 
 ## 1. What was deployed
 
@@ -30,6 +30,8 @@ The deployment publishes **only the website files**:
 ```
 index.html
 assets/css/styles.css
+assets/fonts/ (four bundled Lora/Lato weights)
+assets/img/ (original Figma photos, logo, icons and illustration)
 assets/js/mock-data.js
 assets/js/state.js
 assets/js/ui.js
@@ -41,14 +43,15 @@ The workflow assembles a `_site` folder from those files and fails the build if 
 
 | Artifact file | Bytes (working tree) |
 |---|---:|
-| `index.html` | 820 |
-| `assets/css/styles.css` | 27,114 |
+| `index.html` | 1,015 |
+| `assets/css/styles.css` | 37,224 |
 | `assets/js/mock-data.js` | 10,873 |
 | `assets/js/state.js` | 2,131 |
-| `assets/js/ui.js` | 20,520 |
-| `assets/js/views.js` | 100,226 |
+| `assets/js/ui.js` | 19,499 |
+| `assets/js/views.js` | 97,639 |
 | `assets/js/app.js` | 31,770 |
-| **Total** | **193,454** |
+| Fonts and image assets | 1,885,701 |
+| **Total public site** | **2,085,852** |
 
 GitHub Pages serves the LF-normalized versions (the repository blobs), which are slightly smaller than the CRLF working tree.
 
@@ -56,11 +59,11 @@ GitHub Pages serves the LF-normalized versions (the repository blobs), which are
 
 1. Verified the Git remote `origin` and branch `main`; `origin` points at `TEK-1/CPRE3290-BestCommunityService`.
 2. Added the Pages workflow and the deployment smoke test.
-3. Committed and pushed `7809fbb` to `main`.
+3. Committed and pushed `5899b4a` to `main`.
 4. The first workflow attempt failed at **Configure GitHub Pages** because the repository did not have a Pages site enabled. The build and artifact assembly had succeeded.
 5. The **TEK-1 owner** enabled **Settings → Pages → Build and deployment → Source: GitHub Actions**. Current deployment permission was checked: `lindsaynnw` has write access, not repository admin; the owner action was required.
-6. Re-ran failed jobs. Run `47278138807` attempt 2 succeeded: build ✓, configure Pages ✓, upload artifact ✓, deploy ✓.
-7. Ran the live smoke test against the deployed URL and verified that the published files match the repository content.
+6. Workflow run `47288584327` completed successfully: build, configure Pages, upload artifact, and deploy all succeeded.
+7. Ran the live smoke test against the updated deployment: **21 pass, 0 fail, 0 known gaps, 0 not run**.
 
 ## 3. Live smoke-test results
 
@@ -70,19 +73,19 @@ GitHub Pages serves the LF-normalized versions (the repository blobs), which are
 node docs/tests/step8-smoke.js https://tek-1.github.io/CPRE3290-BestCommunityService/ live
 ```
 
-**Result: 20 pass, 0 fail, 1 known gap, 0 not run.**
+**Result: 21 pass, 0 fail, 0 known gaps, 0 not run.**
 
 | # | Check | Result | Evidence |
 |---|---|---|---|
 | 1 | Homepage returns HTTP 200 | Pass | `200 text/html; charset=utf-8` |
 | 2 | Homepage is served as HTML | Pass | `text/html; charset=utf-8` |
 | 3 | All CSS and JavaScript assets load with correct MIME types | Pass | CSS `text/css`; five JS files `application/javascript`; all 200 |
-| 4 | Homepage renders title, H1, main landmark and navigation | Pass | Title, H1, `#main`, 7 nav links |
+| 4 | Homepage renders title, H1, main landmark and navigation | Pass | Title, H1, `#main`, 5 service links and Sign in |
 | 5 | Stylesheet is applied | Pass | 1 stylesheet; body `rgb(237, 245, 232)` |
 | 6 | JavaScript booted and rendered the app | Pass | 2,282 characters of rendered content |
 | 7 | Header navigation reaches all five service areas | Pass | Event Services, Classes, Shuttle, Help at Home, Donations |
-| 8 | No broken image requests | Pass | 0 `<img>` elements, 0 broken |
-| 9 | Design image assets are shipped | **Known gap** | 0 image files; Step 6 limitation; gradient panels used |
+| 8 | No broken image requests | Pass | 12 homepage images, 0 broken |
+| 9 | Design image assets are shipped | Pass | Original Figma photo and SVG assets load; no temporary Figma URLs used at runtime |
 | 10 | Inner pages survive cold load and hard refresh | Pass | `/classes/calendar`, `/shuttle/ride`, `/donations/registered`, `/admin/reports`, `/help-at-home` |
 | 11 | Main journey: shuttle ride reaches confirmation | Pass | `#/shuttle/ride-confirmation` |
 | 12 | Main journey: confirmation shows a request reference | Pass | `SR-2087` |
@@ -110,13 +113,11 @@ This confirms that internal documentation and QA material are not exposed as web
 
 ### Published-file integrity
 
-All seven published files were downloaded and compared with the local working tree after normalizing CRLF to LF. All **7/7 SHA-256 hashes matched**. Evidence: [`docs/qa/step8-live-file-hashes.json`](../qa/step8-live-file-hashes.json).
+All **42 published files** (`index.html` plus the complete `assets/` tree) were downloaded and compared with the local working tree after normalizing text line endings. All **42/42 SHA-256 hashes matched**. Evidence: [`docs/qa/step8-live-file-hashes.json`](../qa/step8-live-file-hashes.json).
 
 ## 4. Checks not performed / known gaps
 
-- **Visual sign-off against Figma** was not performed by a human. Automated pixel comparisons are informational; the donations hub had the largest divergence (32.5%) in Step 6.
-- **Fonts:** Lora and Lato are declared in CSS but no font files or imports are shipped. The live site uses Georgia / Segoe UI fallbacks. This is a known Step 6 failure.
-- **Images:** no image assets are shipped; hero and card photography renders as gradient panels. The smoke test records this as a known gap, not a deployment regression.
+- **Remaining screen-by-screen sign-off:** the shared public shell, homepage and five service hubs were aligned to Figma and captured. Individual form, confirmation and admin screens still need complete human visual sign-off; this is not a claim of pixel identity across every route.
 - **Screen reader, colour contrast, and WCAG testing** were not performed.
 - **Browsers other than Chrome** were not exercised; Firefox, Safari, Edge, and real mobile devices remain untested.
 - **Real payment, email, SMS, and production-scale load** were not tested because those services are mocked.
@@ -167,9 +168,10 @@ Only a repository admin can change Pages settings or take the site offline. Duri
 - [Live file hashes](../qa/step8-live-file-hashes.json)
 - [Step 6 recheck](../qa/step8-step6-recheck.json)
 - [Live homepage screenshot](../screenshots/step8/live-home.png)
+- Updated local Figma hub captures: [Event Services](../screenshots/step8/local-event-hub.png), [Classes](../screenshots/step8/local-classes-hub.png), [Shuttle](../screenshots/step8/local-shuttle-hub.png), [Help at Home](../screenshots/step8/local-help-hub.png), [Donations](../screenshots/step8/local-donations-hub.png)
 - [Live classes calendar after reload](../screenshots/step8/live-classes-calendar-after-reload.png)
 - [Live shuttle confirmation](../screenshots/step8/live-shuttle-confirmation.png)
 
 ## 7. Conclusion
 
-The website is live at **<https://tek-1.github.io/CPRE3290-BestCommunityService/>** from commit `7809fbb`. All deployment-critical checks passed on the live URL. The only open check is the pre-existing design gap that no image assets are shipped; it is documented in the Step 6 report and the handoff.
+The updated website is live at **<https://tek-1.github.io/CPRE3290-BestCommunityService/>** from commit `5899b4a`. The Pages workflow succeeded, the live smoke test passed **21/21 checks**, and all **42/42 published files** match. Bundled fonts and original Figma photography are present. Remaining limitation: human visual sign-off for every individual form, confirmation, and admin screen is still pending.
