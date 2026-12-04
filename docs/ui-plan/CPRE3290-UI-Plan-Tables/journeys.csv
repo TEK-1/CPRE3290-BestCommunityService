@@ -1,0 +1,16 @@
+#,Journey,Status / gap
+1,Home -> Room / Classes / Shuttle / Help at Home / Donations hubs,Wired
+2,Home or Sign in -> Sign up -> Sign in,Wired; no post-auth destination
+3,Sign in -> Sign in (self),Dead end
+4,Classes hub -> Read-only calendar -> class details -> Details and Sign-up -> Sign-up confirmation,"Wired, except class-detail 'Sign up' skips the form and jumps to confirmation"
+5,Classes hub / Volunteer Opportunities -> Volunteer registration -> Volunteer application under review -> (approval) -> Volunteer scheduling,Wired except approval transition
+6,Classes hub -> Volunteer scheduling -> save session -> Volunteer Session Confirmation,Wired; login overlay appears only after 5s
+7,Room hub -> Event space / Equipment / Catering request -> Booking review and payment -> Booking confirmation,Fully wired (sample payment only)
+8,Shuttle hub -> Ride-on-demand request OR Scheduled trips calendar -> Ride request confirmation,Wired
+9,Shuttle hub / Volunteer Opportunities -> Driver registration -> Driver application approved -> Driver availability -> Driver availability review confirmation,"Wired, but registration jumps straight to approved; two screens unlisted"
+10,Help at Home hub -> Request cleaning -> Free request review -> Free request confirmation,"Wired (free, no payment)"
+11,Help at Home hub / Volunteer Opportunities -> Volunteer registration -> Volunteer availability -> Volunteer application under review,"Wired, but registration skips review; sign-up review confirmation is orphaned"
+12,Donations -> Anonymous donation form -> Anonymous payment confirmation,Wired (sample payment)
+13,Donations -> Registered donor form -> Registered donor receipt,Wired (sample payment); no sign-in step
+14,Footer/Contact -> Ask the team -> Send message,Send not wired
+15,Home -> Coordinated Events / Class Visit / Hosted Gathering -> Submit request,Forms exist; submit/review/confirmation not wired

@@ -1,10 +1,13 @@
-"Component","Description"
-"Global shell","Site header with logo + 2-line wordmark, 6 nav items (Event Services, Classes, Shuttle, Help at Home, Donations, Sign in), header CTA, footer (Contact the team, Accessibility, Privacy)"
-"Prototype chrome","macOS-like browser controls, fake address/status text, 'PROTOTYPE - SPONSOR APPROVAL REQUIRED BEFORE DEVELOPMENT' strip. Presentation-only; do not build"
-"Navigation","Breadcrumb/back link; eyebrow (Best Community Service / area); page title + intro"
-"Buttons/links","Primary rust fill, secondary/outline, text + arrow link, pill/status chip"
-"Cards","Service option, package option, numbered step, class card, selected-class/summary card"
-"Forms","Label + required marker + helper text; input, select with chevron, textarea, checkbox; inline required-field hints. Controls are drawn as layers, not real input/select elements"
-"Calendar","Read-only and editable variants; month heading, prev/next controls, weekday labels, date grid, legend, selected-date panel"
-"Status patterns","Success/confirmation (check), pending/review (clock), info callout"
-"Overlay","560px 'Login required - 5-second notice,' auto-closes after a timeout"
+Component,Description
+Global shell,"Site header with logo + 2-line wordmark; 6 nav items (Event Services, Classes, Shuttle, Help at Home, Donations, Sign in); header CTA; footer (Contact the team, Accessibility, Privacy)"
+Prototype chrome,"macOS-like browser controls, fake address/status text, 'PROTOTYPE - SPONSOR APPROVAL REQUIRED BEFORE DEVELOPMENT' strip. Presentation-only; do not build"
+Service hub pattern,"Hero/photo + intro + 3-4 service option cards + 'Ask the team' guidance panel; used by Room, Classes, Shuttle, Help at Home, Donations, Volunteer"
+Package/bundle layout,"Request form + right-hand 'In your request' summary panel + 'Before confirmation' note; used by Coordinated Events, Class Visit, Hosted Gathering"
+Review + payment layout,Request summary + sample fee summary + card fields + consent + pay/confirm; Room Booking Review and Payment
+Confirmation layout,Status banner + reference + summary rows + next-step sequence; used by all confirmations/receipts
+Donation amount selector,Preset $10/$25/$50 + 'Other amount' radio/choice group + card form; anonymous and registered variants
+Receipt,"Illustrative receipt block with receipt number, donor, email, date, amount, payment; registered donor only"
+Calendar,"Read-only and editable variants; month heading, prev/next controls, weekday labels, date grid, legend, selected-date/time-window panel"
+Status patterns,"Success/approved (check/circle-check), pending/review (clock), info callout; green success surface and warm pending surface"
+Overlay,560px 'Login required - 5-second notice' modal; auto-closes after timeout
+Forms,"Label + required marker + helper text; input, select with chevron, textarea, checkbox, radio/choice group; inline required-field hints. Controls are drawn as layers, not real input/select elements"

@@ -1,21 +1,26 @@
-"#","Gap"
-"1","No mobile/tablet layouts. Every screen is fixed at 1360px wide; no responsive breakpoints, mobile nav, stacked forms, or mobile calendar."
-"2","Frame index is stale. Only 19 of 46 screens are linked."
-"3","Room, Shuttle, Help at Home, Donations, most confirmations, and all login overlays are missing from the index (see unlisted-screens.csv)."
-"4","No loading states anywhere."
-"5","No empty states: empty calendar month, no sessions, no volunteer availability, no search results."
-"6","No real error states: only static 'required' hints; no field-level errors, server errors, payment failures, 404/500, or retry states."
-"7","Auth flow dead ends: Sign-in submit self-links; no post-login/dashboard, password reset, email verification, sign-out, or account/profile screen."
-"8","Package submits unwired: no package review, fee/quote summary, or confirmation."
-"9","Ask-Team submit unwired: no enquiry confirmation or error handling."
-"10","Class-detail 'Sign up' bypasses the form and goes directly to confirmation (Spanish, Painting, Arts & Crafts)."
-"11","Arts & Crafts details has no visible page title; the first text is the description."
-"12","Suspected miswire: 'Set home-help availability' goes to volunteer registration instead of the availability calendar."
-"13","Naming inconsistency: header says 'Event Services,' frames say 'Room,' docs say 'Events (Room).'"
-"14","Prototype artifacts baked into UI: browser chrome, fake address/status, and sponsor-approval strip."
-"15","Demo data is baked into forms (Jamie Taylor, Alex Morgan, phone/email, notes) instead of placeholders or empty states."
-"16","Prototype coverage is shallow: one flow starting point (Home, 'Flow 1'); 424 reactions are mostly repeated global nav. Login overlays use AFTER_TIMEOUT 5 s and auto-close, not click-triggered auth."
-"17","No documented hover, focus, pressed, disabled, or selected states beyond the calendar legend and checkbox."
-"18","No accessibility annotations: alt text, heading order, focus order, keyboard behavior, error announcements, reduced-motion behavior."
-"19","Calendar is hard-coded to November 2026; month prev/next controls have no reactions."
-"20","No payment/donation screens in the indexed scope, although Home links to donations and the Room flow includes review/payment screens."
+#,Gap
+1,"No mobile/tablet layouts. All 46 screens are fixed at 1360px wide; Scope requires desktop and mobile browsers, but there is no mobile nav, stacked form, or mobile calendar."
+2,Figma Frame Links.md has index defects: 5:44926 is listed twice; 5:44819 is labelled both Equipment Request and Catering Request; the actual Equipment screen is 5:44707.
+3,"Three screens are unlisted: Room Equipment Rental Request (5:44707), Shuttle Driver Availability Review Confirmation (88:5922), Shuttle Driver Application Approved (88:6488)."
+4,"No admin/staff/full-time/part-time employee portal, no role management, no booking/volunteer assignment tools, and no reports, although Scope/Requirements call for six roles and administrative reporting."
+5,No loading states anywhere.
+6,"No empty states: empty calendar month, no sessions, no trips, no volunteer availability, no search/filter results."
+7,"No real error states: only static 'required' hints; no field-level errors, server errors, payment failures, 404/500, or retry states."
+8,"Auth flow dead ends: Sign-in submit self-links; no post-login/dashboard, password reset, email verification, sign-out, or account/profile screen."
+9,"Package submits unwired: Coordinated Events, Class Visit and Hosted Gathering have 'Submit request' buttons but no review, quote or confirmation destination."
+10,Ask-Team 'Send message' is unwired; no enquiry confirmation or error handling.
+11,"Class-detail 'Sign up' bypasses the form and goes directly to confirmation (Everyday Spanish, Painting Together, Arts & Crafts Circle)."
+12,Arts & Crafts Circle details has no visible page H1/title; the first text is the description.
+13,"Volunteer Opportunities 'Set home-help availability' goes to HAH registration, not the availability calendar."
+14,HAH volunteer registration submit goes to availability and skips the under-review state; no incoming link was found for the HAH volunteer sign-up review confirmation (88:5624).
+15,Shuttle driver registration submit goes straight to 'Driver application approved'; there is no under-review state for shuttle drivers.
+16,"Prototype artifacts baked into UI: browser chrome, fake address/status text, and sponsor-approval strip."
+17,"Demo data is baked into forms (Jamie Taylor, Alex Morgan, phone/email, addresses, notes) instead of placeholders or empty states."
+18,Auth gating is simulated by 5-second AFTER_TIMEOUT overlays that auto-close; there is no click-triggered login or route guard.
+19,"Calendars are hard-coded to November 2026; month prev/next, class filters, and date selection are unwired."
+20,"No documented hover, focus, pressed, disabled, or selected states beyond calendar legend and checkboxes."
+21,"No accessibility annotations: alt text, heading order, focus order, keyboard behavior, error announcements, reduced-motion behavior."
+22,"No payment/donation provider, API contract, or real receipt/email delivery is specified; all payments are marked sample/prototype only."
+23,No Figma variables or shared library: get_variable_defs returned {} and colors are hardcoded hex values.
+24,"Screenshots were generated but could not be visually inspected by this agent (no image input support), so pixel-level fidelity is unverified."
+25,"Scope Statement says hosting and payment provider specifications are 'elaborated in this document', but no provider, stack, repository, or hosting target is actually named."

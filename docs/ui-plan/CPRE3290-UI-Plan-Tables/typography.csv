@@ -1,0 +1,5 @@
+Family,Weight/style,Use
+Lora,SemiBold,"H1/H2, card titles"
+Lora,Regular,Occasional display/body serif
+Lato,Regular,"Body, helper text, nav, calendar"
+Lato,Bold,"Buttons, labels, emphasis"

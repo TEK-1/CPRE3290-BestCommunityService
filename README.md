@@ -1,10 +1,128 @@
-# Best Community Service System Code
-This repository contains the website code for a fictional non-profit called "Best Community Service." The code is based on an approved Figma ePT (UI/UX and screen flow), converted using OpenCode agents.
+# Best Community Service — prototype
 
-Additional reference material are available in `docs/`:
-- **Narrative:** purpose, users, problem, main user journeys.
-- **Scope statement:** deliverables, exclusions, constraints, success criteria.
-- **Requirements or user stories** with acceptance criteria.
-- **Work Breakdown Structure** with WBS Dictionary. 
-- **Milestones and deadline.**
-- **Figma frame links:** use "Copy link to selection" on each approved frame.
+A dependency-free, static web prototype of the Best Community Service website and mock Admin/staff portal. It is built from the approved Figma ePT design for CPRE-3290.
+
+Everything runs in the browser with plain HTML, CSS, and JavaScript. There is **no build step, server, database, login system, payment processor, email service, or outside API**.
+
+> This is a prototype. It uses fictional data and does not send, store, or charge anything outside your browser.
+
+## Run it
+
+Open `index.html` directly in a modern browser:
+
+```bash
+xdg-open index.html
+```
+
+Or serve the folder locally (recommended, so browser storage behaves consistently):
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open <http://localhost:8080>.
+
+No packages need to be installed.
+
+## What is included
+
+### Public site
+
+- Home and service overview
+- Sign in / create account (demo only)
+- Volunteer opportunities
+- Contact / Ask the team
+- Combined service packages: Coordinated Events, Class Visit, Hosted Gathering
+- Classes: browse, calendar, class details, sign-up, volunteer teaching and scheduling
+- Event Services: event space, equipment rental, catering, sample review and payment
+- Shuttle: ride request, scheduled trips, driver application, approval demo, availability
+- Help at Home: request help, review, confirmation, volunteer registration and availability
+- Donations: anonymous gift, known-donor gift, sample receipt download
+
+### Mock Admin/staff portal
+
+Access it from **Sign in** using either demo role button:
+
+- Continue as administrator
+- Continue as staff
+
+Or open `#/admin` directly.
+
+Sections:
+
+- **Overview** — sample operational dashboard
+- **Bookings** — approve or decline demo event bookings
+- **Service requests** — move shuttle and Help at Home requests through statuses
+- **Volunteers** — approve or decline demo volunteer applications
+- **Staff** — employee roster and weekly schedule
+- **Donations** — sample donation ledger
+- **Reports** — totals, simple bar chart, CSV download
+
+Status changes and form progress are saved in this browser only. Use **Reset demo data** in the Admin sidebar to clear them.
+
+## Routes
+
+Hash routing is used so the site works from the filesystem without server rewrites.
+
+| Area | Routes |
+| --- | --- |
+| Public | `#/`, `#/signin`, `#/signup`, `#/volunteer`, `#/ask` |
+| Packages | `#/packages/coordinated`, `#/packages/class-visit`, `#/packages/hosted` |
+| Classes | `#/classes`, `#/classes/calendar`, `#/classes/signup`, `#/classes/volunteer-registration`, `#/classes/volunteer-scheduling` |
+| Event Services | `#/event-services`, `#/event-services/space`, `#/event-services/equipment`, `#/event-services/catering`, `#/event-services/review` |
+| Shuttle | `#/shuttle`, `#/shuttle/ride`, `#/shuttle/trips`, `#/shuttle/driver-registration`, `#/shuttle/driver-availability` |
+| Help at Home | `#/help-at-home`, `#/help-at-home/request`, `#/help-at-home/volunteer-registration`, `#/help-at-home/volunteer-availability` |
+| Donations | `#/donations`, `#/donations/anonymous`, `#/donations/registered` |
+| Admin | `#/admin`, `#/admin/bookings`, `#/admin/requests`, `#/admin/volunteers`, `#/admin/staff`, `#/admin/donations`, `#/admin/reports` |
+
+## Mock vs. real
+
+| Behaviour | Prototype status |
+| --- | --- |
+| Accounts and sign-in | Mock only; any values open the demo. No password is checked. |
+| Admin/staff access | Demo role buttons; no authorization is enforced. |
+| Form submissions | Validated in the browser, then shown as confirmation screens. Nothing is sent. |
+| Card payments | Sample fields only. No card is charged and no card data is stored. |
+| Donation receipts | Plain-text file generated in the browser. Not a tax document. |
+| Database records | Seed data plus `localStorage` / `sessionStorage`. Clear browser storage to reset. |
+| Emails, SMS, notifications | Not sent. |
+| Reports | Computed from fake in-browser data; CSV download is client-side. |
+| Availability calendars | Demo selection only; no coordinator is notified. |
+
+## Project structure
+
+```
+index.html
+assets/
+  css/styles.css        Visual system, layout, responsive rules
+  js/mock-data.js       Fake classes, trips, admin records
+  js/state.js           Browser storage, demo session, reset
+  js/ui.js              Shared layout, icons, fields, calendars
+  js/views.js           All public and admin screens
+  js/app.js             Hash router, form handlers, demo actions
+docs/
+  Requirements-Screen-Map.md   Requirement → screen → WBS → acceptance check
+  ui-plan/                     Figma audit tables and generated CSV/ZIP
+  ...                          Scope, requirements, WBS, milestones, links
+```
+
+## Design notes and known gaps
+
+- The public screens use the approved 1360 px desktop design as their reference. Responsive rules are added for narrower windows; no separate mobile Figma frames were invented.
+- The prototype deliberately fixes a few flow gaps in the Figma file:
+  - Class-detail **Sign up** reaches the sign-up form.
+  - Help at Home **Manage availability** reaches the availability screen.
+  - Shuttle driver registration includes an under-review step before approval.
+  - The Help at Home sign-up review confirmation is reachable.
+- Volunteer scheduling and availability screens reproduce the timed sign-in notice without requiring a real login.
+- Visual fidelity has not been verified pixel by pixel because the build environment cannot inspect screenshots. Layout, content, and flow are based on the documented Figma inventory.
+
+## Requirements and planning
+
+- `docs/Requirements-Screen-Map.md` — requirement ID, screen, expected behaviour, WBS ID, and acceptance check
+- `docs/Scope Statement.md` — deliverables, exclusions, constraints
+- `docs/Requirements.md` — requirement bullets
+- `docs/WBS.md` — work breakdown structure
+- `docs/Milestones.md` — timeline and deadline
+- `docs/ui-plan/UI-Plan-Tables.md` — full Figma audit tables
+- `docs/Figma Frame Links.md` — frame inventory and links

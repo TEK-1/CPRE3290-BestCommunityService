@@ -1,0 +1,27 @@
+#,Gap
+1,"No mobile/tablet layouts. All 46 screens are fixed at 1360px wide; Scope requires desktop and mobile browsers, but there is no mobile nav, stacked form, or mobile calendar."
+2,Figma Frame Links.md has index defects: 5:44926 is listed twice; 5:44819 is labelled both Equipment Request and Catering Request; the actual Equipment screen is 5:44707.
+3,"Three screens are unlisted: Room Equipment Rental Request (5:44707), Shuttle Driver Availability Review Confirmation (88:5922), Shuttle Driver Application Approved (88:6488)."
+4,"No admin/staff/full-time/part-time employee portal, no role management, no booking/volunteer assignment tools, and no reports, although Scope/Requirements call for six roles and administrative reporting."
+5,No loading states anywhere.
+6,"No empty states: empty calendar month, no sessions, no trips, no volunteer availability, no search/filter results."
+7,"No real error states: only static 'required' hints; no field-level errors, server errors, payment failures, 404/500, or retry states."
+8,"Auth flow dead ends: Sign-in submit self-links; no post-login/dashboard, password reset, email verification, sign-out, or account/profile screen."
+9,"Package submits unwired: Coordinated Events, Class Visit and Hosted Gathering have 'Submit request' buttons but no review, quote or confirmation destination."
+10,Ask-Team 'Send message' is unwired; no enquiry confirmation or error handling.
+11,"Class-detail 'Sign up' bypasses the form and goes directly to confirmation (Everyday Spanish, Painting Together, Arts & Crafts Circle)."
+12,Arts & Crafts Circle details has no visible page H1/title; the first text is the description.
+13,"Volunteer Opportunities 'Set home-help availability' goes to HAH registration, not the availability calendar."
+14,HAH volunteer registration submit goes to availability and skips the under-review state; no incoming link was found for the HAH volunteer sign-up review confirmation (88:5624).
+15,Shuttle driver registration submit goes straight to 'Driver application approved'; there is no under-review state for shuttle drivers.
+16,"Naming inconsistency: header says 'Event Services', frames say 'Room', docs say 'Events (Room)'; Scope says 'Home Care', frames say 'Help at Home'."
+17,"Prototype artifacts baked into UI: browser chrome, fake address/status text, and sponsor-approval strip."
+18,"Demo data is baked into forms (Jamie Taylor, Alex Morgan, phone/email, addresses, notes) instead of placeholders or empty states."
+19,Auth gating is simulated by 5-second AFTER_TIMEOUT overlays that auto-close; there is no click-triggered login or route guard.
+20,"Calendars are hard-coded to November 2026; month prev/next, class filters, and date selection are unwired."
+21,"No documented hover, focus, pressed, disabled, or selected states beyond calendar legend and checkboxes."
+22,"No accessibility annotations: alt text, heading order, focus order, keyboard behavior, error announcements, reduced-motion behavior."
+23,"No payment/donation provider, API contract, or real receipt/email delivery is specified; all payments are marked sample/prototype only."
+24,No Figma variables or shared library: get_variable_defs returned {} and colors are hardcoded hex values.
+25,"Screenshots were generated but could not be visually inspected by this agent (no image input support), so pixel-level fidelity is unverified."
+26,"Scope Statement says hosting and payment provider specifications are 'elaborated in this document', but no provider, stack, repository, or hosting target is actually named."

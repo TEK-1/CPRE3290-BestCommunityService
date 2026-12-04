@@ -1,0 +1,10 @@
+Type,Screen,Node,Status,Notes
+Screen,Room Equipment Rental Request,5:44707,UNLISTED,"Doc labels 5:44819 as Equipment Request, but 5:44819 is Catering. Actual equipment screen is 5:44707."
+Screen,Shuttle Driver Availability Review Confirmation,88:5922,UNLISTED,"Present in file, absent from docs/Figma Frame Links.md."
+Screen,Shuttle Driver Application Approved,88:6488,UNLISTED,"Present in file, absent from docs/Figma Frame Links.md."
+Overlay,Volunteer scheduling - Login required - 5-second notice,167:2,UNLISTED,Auto-closes after 5s via AFTER_TIMEOUT -> CLOSE; opened by Classes Volunteer Scheduling.
+Overlay,Driver availability - Login required - 5-second notice,189:2,UNLISTED,Auto-closes after 5s; opened by Shuttle Driver Availability.
+Overlay,Help at Home availability - Login required - 5-second notice,189:9,UNLISTED,Auto-closes after 5s; opened by HAH Volunteer Availability.
+Annotation,Transition (10 sec) - Classes to combined services,210:2,UNLISTED,"Presentation annotation, not a screen."
+Index defect,Duplicate link: Booking review and payment,5:44926,DUPLICATE,Listed twice in Figma Frame Links.md (lines 97-103).
+Index defect,Duplicate label: Equipment Request and Catering Request both point to 5:44819,5:44819,WRONG NODE,Equipment link must point to 5:44707.
