@@ -105,10 +105,7 @@ https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-
 Events (Room) Booking Confirmation
 
 https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-45047&t=JcieLjBgD58Is3PB-4
-
-
 --
-## Shuttle Screens TO BE FILLED
 
 ## Shuttle Service Hub
 https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-45945&t=jdNxrPaPWOq9woU1-4
@@ -167,5 +164,3 @@ https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-
 
 ## Help at Home Free Request Confirmation 
 https://www.figma.com/design/s0zAQTnB6R4LArVAYGIVAH/Team14-BestCommunityService-ePT?node-id=5-47578&t=cJvW7GMQDGO9QeJC-4
-
---
