@@ -1,0 +1,579 @@
+{
+  "label": "local",
+  "baseUrl": "http://127.0.0.1:8080/",
+  "testedAt": "2026-12-04T05:49:18.989Z",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "checks": [
+    {
+      "name": "Homepage returns HTTP 200",
+      "status": "Pass",
+      "detail": "http://127.0.0.1:8080/ → 200 text/html"
+    },
+    {
+      "name": "Homepage is served as HTML",
+      "status": "Pass",
+      "detail": "text/html"
+    },
+    {
+      "name": "All CSS and JavaScript assets load with correct MIME types",
+      "status": "Pass",
+      "detail": "assets/css/styles.css=200 text/css, assets/js/mock-data.js=200 text/javascript, assets/js/state.js=200 text/javascript, assets/js/ui.js=200 text/javascript, assets/js/views.js=200 text/javascript, assets/js/app.js=200 text/javascript"
+    },
+    {
+      "name": "Homepage renders title, H1, main landmark and navigation",
+      "status": "Pass",
+      "detail": "title=\"Neighbours helping neighbours, every day. · Best Community Service\", h1=\"Neighbours helping neighbours, every day.\", nav=7"
+    },
+    {
+      "name": "Stylesheet is applied",
+      "status": "Pass",
+      "detail": "1 stylesheet(s), body=rgb(237, 245, 232)"
+    },
+    {
+      "name": "JavaScript booted and rendered the app",
+      "status": "Pass",
+      "detail": "2282 characters of rendered content"
+    },
+    {
+      "name": "Header navigation reaches all five service areas",
+      "status": "Pass",
+      "detail": "#/event-services ok | #/classes ok | #/shuttle ok | #/help-at-home ok | #/donations ok"
+    },
+    {
+      "name": "No broken image requests",
+      "status": "Pass",
+      "detail": "0 <img> element(s), 0 broken"
+    },
+    {
+      "name": "Design image assets are shipped",
+      "status": "Known gap",
+      "detail": "0 image files — known Step 6 limitation; hero/cards use gradient panels"
+    },
+    {
+      "name": "Inner pages survive cold load and hard refresh",
+      "status": "Pass",
+      "detail": "/classes/calendar=ok, /shuttle/ride=ok, /donations/registered=ok, /admin/reports=ok, /help-at-home=ok"
+    },
+    {
+      "name": "Main journey: shuttle ride reaches confirmation",
+      "status": "Pass",
+      "detail": "#/shuttle/ride-confirmation"
+    },
+    {
+      "name": "Main journey: confirmation shows a request reference",
+      "status": "Pass",
+      "detail": "SR-2087"
+    },
+    {
+      "name": "Main journey: phone number is not persisted",
+      "status": "Pass",
+      "detail": "localStorage/sessionStorage searched"
+    },
+    {
+      "name": "Main journey: request appears in the Admin portal",
+      "status": "Pass",
+      "detail": "SR-2087"
+    },
+    {
+      "name": "Donation journey: anonymous gift reaches confirmation and shows $50",
+      "status": "Pass",
+      "detail": "#/donations/anonymous-confirmation"
+    },
+    {
+      "name": "Donation journey: full card number and CVC are not persisted",
+      "status": "Pass",
+      "detail": "localStorage/sessionStorage searched"
+    },
+    {
+      "name": "No horizontal overflow at 375 px",
+      "status": "Pass",
+      "detail": "375px content in 375px viewport"
+    },
+    {
+      "name": "Internal docs and repository files are NOT published on the site",
+      "status": "Not run",
+      "detail": "Local python server serves the repository root; this check only applies to the live site"
+    },
+    {
+      "name": "Unknown direct path returns 404 (no SPA rewrite needed)",
+      "status": "Pass",
+      "detail": "HTTP 404"
+    },
+    {
+      "name": "No console errors during the smoke test",
+      "status": "Pass",
+      "detail": "0 errors"
+    },
+    {
+      "name": "No failed network requests during the smoke test",
+      "status": "Pass",
+      "detail": "0 failures"
+    }
+  ],
+  "totals": {
+    "pass": 19,
+    "fail": 0,
+    "knownGap": 1,
+    "notRun": 1,
+    "total": 21
+  },
+  "consoleErrors": [],
+  "networkFailures": [],
+  "assetResponses": [
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/css/styles.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/mock-data.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/state.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/ui.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/app.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:8080/assets/js/views.js",
+      "status": 200,
+      "mime": "text/javascript"
+    }
+  ],
+  "screenshots": [
+    "docs/screenshots/step8/local-home.png",
+    "docs/screenshots/step8/local-classes-calendar-after-reload.png",
+    "docs/screenshots/step8/local-shuttle-confirmation.png"
+  ]
+}

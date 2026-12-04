@@ -1,0 +1,64 @@
+name: Deploy public site to GitHub Pages
+
+# Publishes only the website files (index.html + assets/) from main.
+# Internal material under docs/, .github/, and .opencode/ is never part of the
+# published artifact, so planning documents, QA reports, and screenshots are
+# not exposed on the public site.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Assemble public site
+        run: |
+          set -eu
+          mkdir _site
+          cp index.html _site/
+          cp -R assets _site/assets
+
+          # Fail the deployment if internal material ever reaches the artifact.
+          test -f _site/index.html
+          test -f _site/assets/css/styles.css
+          test -f _site/assets/js/app.js
+          test ! -e _site/docs
+          test ! -e _site/README.md
+          test ! -e _site/.github
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
