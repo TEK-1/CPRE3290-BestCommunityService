@@ -3,7 +3,7 @@
 **Course:** CPRE 3290 · **Team:** 14 · **Handoff date:** Fri, Dec 4, 2026
 **Repository:** <https://github.com/TEK-1/CPRE3290-BestCommunityService>
 **Live website:** <https://tek-1.github.io/CPRE3290-BestCommunityService/>
-**Deployed site commit:** `7809fbb2d3c13e236e15e845efce8d595f90f54e` (short `7809fbb`)
+**Deployed site commit:** `e55d2b4dad90ea800bbc20f4acc145a0eeaa0235` (short `e55d2b4`)
 **Hosting:** GitHub Pages, source **GitHub Actions**, HTTPS enforced
 
 This handoff is written for the next maintainer. It describes what exists, how to run and deploy it, what is intentionally fake, and what still needs work.
@@ -188,6 +188,8 @@ Rollback does not affect the repository history or the local working copy. Only 
 **<https://tek-1.github.io/CPRE3290-BestCommunityService/>**
 
 Verified on 4 Dec 2026 after workflow run `47290140164` succeeded for commit `e55d2b4`:
+
+This is the deployed **site-content** commit recorded in the deployment report. Later commits (`ab2b3cd` and `4f02ac6`) only updated reports, handoff notes, and smoke-test evidence; they did not change published site files or trigger a new deployment.
 
 - Homepage: HTTP 200, correct title, H1, main landmark, CSS, JavaScript.
 - Five service-area navigation links: pass.

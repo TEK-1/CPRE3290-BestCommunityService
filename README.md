@@ -132,8 +132,8 @@ docs/
   - Shuttle driver registration includes an under-review step before approval.
   - The Help at Home sign-up review confirmation is reachable.
 - Volunteer scheduling and availability screens reproduce the timed sign-in notice without requiring a real login.
-- Visual fidelity has not been verified pixel by pixel because the build environment cannot inspect screenshots. Layout, content, and flow are based on the documented Figma inventory.
-- The deployed build does not ship Lora/Lato font files, so visitors see Georgia / Segoe UI fallbacks. It also has no image assets; hero and card photography is represented by gradient panels. Both are recorded as known gaps in the Step 6 test report and the handoff.
+- The homepage and five public service hubs were compared with the original Figma frames and updated. Complete human visual sign-off for every form, confirmation, and admin screen remains outstanding.
+- The deployed build bundles Lora/Lato font files and original Figma photography and SVG assets. The Step 6 report records the earlier baseline; those asset gaps were resolved in the later Figma-fidelity deployment. See the [Step 8 deployment report](docs/deploy/Step8-Deploy-Report.md) for live verification.
 
 ## Requirements and planning
 
